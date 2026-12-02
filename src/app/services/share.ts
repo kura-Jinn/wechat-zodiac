@@ -33,7 +33,7 @@ export class Share {
   readonly shareCaption = computed(() => {
     const p = this.horoscope.profile();
     const quote = this.horoscope.currentQuote();
-    return `【${p.titleZh} ${p.animal.emoji} · WeChat Zodiac】${p.titleEn} | ${quote.luckZh} (${quote.luckEn}): "${quote.zh}" — ${quote.en}`;
+    return `WeChat Zodiac · ${p.titleEn} (${p.titleZh}) ${p.animal.emoji} | ${quote.luckEn} (${quote.luckZh}): "${quote.en}" — ${quote.zh}`;
   });
 
   readonly socialLinks = computed<SocialLinks>(() => {

@@ -4,8 +4,8 @@
   <!-- Birthday Picker Row (WeChat Cell Style) -->
   <div class="bday-input-row">
     <div class="bday-label-wrap">
-      <label for="bday-input" class="bday-label">生辰日期</label>
-      <span class="bday-sub">Your Birthday</span>
+      <label for="bday-input" class="bday-label">Your Birthday</label>
+      <span class="bday-sub">生辰日期</span>
     </div>
     <input
       id="bday-input"
@@ -20,7 +20,7 @@
 
   <!-- Quick Sample Presets -->
   <div class="preset-bar">
-    <span class="preset-hint">快速体验 · Try:</span>
+    <span class="preset-hint">Try:</span>
     @for (item of quickPresets; track item.date) {
       <button
         type="button"
@@ -28,7 +28,8 @@
         [class.active]="horoscope.birthday() === item.date"
         (click)="applyPreset(item.date)"
       >
-        {{ item.labelZh }}
+        <span>{{ item.labelEn }}</span>
+        <small>{{ item.labelZh }}</small>
       </button>
     }
   </div>
@@ -46,12 +47,17 @@
 
     <div class="zodiac-identity">
       <div class="identity-top">
-        <span class="zh-seal">本命生肖</span>
-        <span class="lunar-tag">农历 {{ p.lunarYear }} · 地支「{{ p.animal.branchZh }}」</span>
+        <span class="zh-seal"
+          ><span>Natal Animal<small class="badge-zh">本命生肖</small></span></span
+        >
+        <span class="lunar-tag">
+          Lunar {{ p.lunarYear }} · Branch “{{ p.animal.branchZh }}”
+          <small class="zh-sub">农历 {{ p.lunarYear }} · 地支「{{ p.animal.branchZh }}」</small>
+        </span>
       </div>
-      <h2 id="zodiac-heading" class="zodiac-title-zh">{{ p.titleZh }}</h2>
-      <p class="zodiac-title-en">
-        {{ p.titleEn }} · <span>{{ p.animal.pinyin }}</span>
+      <h2 id="zodiac-heading" class="zodiac-title-en">{{ p.titleEn }}</h2>
+      <p class="zodiac-title-zh">
+        {{ p.titleZh }} · <span>{{ p.animal.pinyin }}</span>
       </p>
     </div>
   </div>
@@ -61,35 +67,36 @@
     <!-- Element Card (五行) -->
     <div class="force-box" [style.background]="p.element.softBg">
       <div class="force-header">
-        <span class="force-tag">五行 · Element</span>
+        <span class="force-tag">Element<small class="zh-sub">五行</small></span>
+
         <span class="force-char" [style.color]="p.element.color">{{ p.element.zh }}</span>
       </div>
       <strong class="force-name" [style.color]="p.element.color">
         {{ p.element.en }} ({{ p.element.pinyin }})
       </strong>
-      <p class="force-desc-zh">{{ p.element.forceZh }}</p>
       <p class="force-desc-en">{{ p.element.forceEn }}</p>
+      <p class="force-desc-zh">{{ p.element.forceZh }}</p>
     </div>
 
     <!-- Yin/Yang Force Card (阴阳) -->
     <div class="force-box force-yinyang">
       <div class="force-header">
-        <span class="force-tag">阴阳 · Cosmic Force</span>
+        <span class="force-tag">Cosmic Force<small class="zh-sub">阴阳</small></span>
         <span class="force-char">{{ p.force.symbol }} {{ p.force.zh }}</span>
       </div>
       <strong class="force-name"> {{ p.force.en }} ({{ p.force.pinyin }}) </strong>
-      <p class="force-desc-zh">{{ p.force.summaryZh }}</p>
       <p class="force-desc-en">{{ p.force.summaryEn }}</p>
+      <p class="force-desc-zh">{{ p.force.summaryZh }}</p>
     </div>
   </div>
 
   <!-- Personality Traits -->
   <div class="traits-section">
-    <span class="section-mini-title">性格特质 · Zodiac Traits</span>
+    <span class="section-mini-title">Zodiac Traits<small class="zh-sub">性格特质</small></span>
     <div class="trait-chips">
-      @for (traitZh of p.animal.traitsZh; track traitZh; let i = $index) {
+      @for (traitEn of p.animal.traitsEn; track traitEn; let i = $index) {
         <span class="trait-chip">
-          {{ traitZh }} <small>{{ p.animal.traitsEn[i] }}</small>
+          {{ traitEn }}<small>{{ p.animal.traitsZh[i] }}</small>
         </span>
       }
     </div>
@@ -98,16 +105,20 @@
   <!-- WeChat Grouped Info Cells (Dragon Flight Target Table) -->
   <div class="wx-cell-list" data-dragon-target="table">
     <div class="wx-cell">
-      <span class="cell-key">幸运数字 · Lucky Numbers</span>
+      <span class="cell-key">Lucky Numbers<small class="zh-sub">幸运数字</small></span>
       <span class="cell-val">{{ p.animal.luckyNumbers.join(' · ') }}</span>
     </div>
     <div class="wx-cell">
-      <span class="cell-key">幸运色 · Lucky Color</span>
-      <span class="cell-val">{{ p.animal.luckyColorZh }} · {{ p.animal.luckyColorEn }}</span>
+      <span class="cell-key">Lucky Color<small class="zh-sub">幸运色</small></span>
+      <span class="cell-val">
+        {{ p.animal.luckyColorEn }}<small class="zh-sub">{{ p.animal.luckyColorZh }}</small>
+      </span>
     </div>
     <div class="wx-cell">
-      <span class="cell-key">三合贵人 · Best Allies</span>
-      <span class="cell-val">{{ p.animal.alliesZh }} ({{ p.animal.alliesEn }})</span>
+      <span class="cell-key">Best Allies<small class="zh-sub">三合贵人</small></span>
+      <span class="cell-val">
+        {{ p.animal.alliesEn }}<small class="zh-sub">{{ p.animal.alliesZh }}</small>
+      </span>
     </div>
   </div>
 </section>

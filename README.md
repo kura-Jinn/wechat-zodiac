@@ -30,7 +30,8 @@ fortune card.
 | Movie service                           | `Movies` service → 10 Chinese films sorted by the user's element, filter, Shenron easter egg |
 | Subscription, rent & buy                | `MovieOffers` sheet → Cinema Pass, SD/HD rental ($9.99/$12.99) and purchase ($21.99/$25.99)  |
 | Netflix/Disney+-style browsing          | Hero billboard, horizontal rows, Top 10 ranking, continue watching, My List                  |
-| Search & lookup                         | Search by title (中文/EN), genre, year, tagline, element or poster symbol                    |
+| Search & lookup                         | Search by title (English/中文), genre, year, tagline, element or poster symbol               |
+| English-first bilingual UI              | All labels are English with the Chinese name underneath                                      |
 | Static hosting                          | `.github/workflows/deploy.yml` for GitHub Pages                                              |
 
 ---
@@ -150,8 +151,9 @@ The app follows one predictable loop for every feature:
 1. `Movies.rows()` builds Continue Watching, Top 10, “Because you're a …”, My List, Wuxia & Myth,
    Fantasy Worlds, Award Winners and Timeless Classics.
 2. `MovieRow` renders each row as a horizontal, swipeable carousel with smooth arrow controls.
-3. `MovieCard` shows the poster, element pin, Top-10 rank outline, hover play state and quick
-   actions for **My List** and **Shenron**.
+3. `MovieCard` shows the poster, element pin, Top-10 rank outline, and a hover panel with the
+   English title, Chinese title, year, rating, genre, element, tagline and rent/buy prices.
+   Quick actions cover **My List** and **Shenron**.
 4. The search box calls `Movies.setSearchQuery()`. `searchResults()` matches against Chinese and
    English titles, genre, year, tagline, element and poster character.
 5. My List is persisted in `localStorage` under `wx-zodiac-my-list`.

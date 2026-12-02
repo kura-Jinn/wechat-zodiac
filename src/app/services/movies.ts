@@ -433,7 +433,7 @@ export class Movies {
       rows.push({
         id: 'continue',
         title: 'Continue Watching',
-        subtitle: '继续观看 · pick up where you left off',
+        subtitle: 'Pick up where you left off · 继续观看',
         movies: this.continueWatching(),
       });
     }
@@ -441,7 +441,7 @@ export class Movies {
     rows.push({
       id: 'top10',
       title: 'Top 10 Today',
-      subtitle: '今日十佳 · ranked by rating',
+      subtitle: 'Ranked by rating · 今日十佳',
       movies: byRating.slice(0, 10),
       ranked: true,
     });
@@ -449,7 +449,7 @@ export class Movies {
     rows.push({
       id: 'for-you',
       title: `Because you're a ${profile.titleEn}`,
-      subtitle: `属${profile.animal.zh}推荐 · your ${profile.element.en} element picks`,
+      subtitle: `Picks for the ${profile.animal.en} (${profile.animal.zh}) · ${profile.element.en} element`,
       movies: CHINESE_MOVIES.filter((movie) => movie.element === userElement),
     });
 
@@ -457,7 +457,7 @@ export class Movies {
       rows.push({
         id: 'my-list',
         title: 'My List',
-        subtitle: '我的片单 · saved for later',
+        subtitle: 'Saved for later · 我的片单',
         movies: this.myListMovies(),
       });
     }
@@ -465,7 +465,7 @@ export class Movies {
     rows.push({
       id: 'wuxia',
       title: 'Wuxia & Myth',
-      subtitle: '武侠神话 · swords, legends and destiny',
+      subtitle: 'Swords, legends and destiny · 武侠神话',
       movies: CHINESE_MOVIES.filter((movie) =>
         hasGenre(movie, ['wuxia', 'mythology', 'fantasy', '武侠', '神话', '奇幻']),
       ),
@@ -474,7 +474,7 @@ export class Movies {
     rows.push({
       id: 'fantasy',
       title: 'Fantasy Worlds',
-      subtitle: '奇幻世界 · animation, sci-fi and folklore',
+      subtitle: 'Animation, sci-fi and folklore · 奇幻世界',
       movies: CHINESE_MOVIES.filter((movie) =>
         hasGenre(movie, [
           'fantasy',
@@ -492,14 +492,14 @@ export class Movies {
     rows.push({
       id: 'awards',
       title: 'Award Winners',
-      subtitle: '获奖佳作 · rated 8.8 or higher',
+      subtitle: 'Rated 8.8 or higher · 获奖佳作',
       movies: byRating.filter((movie) => Number(movie.rating) >= 8.8),
     });
 
     rows.push({
       id: 'classics',
       title: 'Timeless Classics',
-      subtitle: '经典回顾 · 1991–2002',
+      subtitle: 'Classics from 1991–2002 · 经典回顾',
       movies: CHINESE_MOVIES.filter((movie) => movie.year <= 2002),
     });
 

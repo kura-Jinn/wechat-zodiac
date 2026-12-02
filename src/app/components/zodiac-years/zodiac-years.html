@@ -3,7 +3,9 @@
 <section class="wx-card years-card" aria-labelledby="years-heading">
   <div class="years-header">
     <div>
-      <h2 id="years-heading" class="years-title">Animal by Year · 生肖年表</h2>
+      <h2 id="years-heading" class="years-title">
+        Animal by Year<small class="title-zh">生肖年表</small>
+      </h2>
       <span class="years-sub">One animal per lunar year · tap a year to load its reading</span>
     </div>
     <a
@@ -31,7 +33,7 @@
         <span class="year-top">
           <span class="year-number">{{ item.year }}</span>
           @if (item.isCurrent) {
-            <span class="year-now">今 · Now</span>
+            <span class="year-now">Now<small>今</small></span>
           }
         </span>
 
@@ -39,10 +41,13 @@
           {{ item.animal.zh }}
         </span>
         <span class="year-animal">{{ item.animal.en }}</span>
+        <span class="year-animal-zh">{{ item.animal.zh }}</span>
         <span class="year-element" [style.color]="item.element.color">
-          {{ item.element.zh }} · {{ item.element.en }}
+          {{ item.element.en }}<small>{{ item.element.zh }}</small>
         </span>
-        <span class="year-force">{{ item.force.zh }} · {{ item.force.en }}</span>
+        <span class="year-force">
+          {{ item.force.en }}<small>{{ item.force.zh }}</small>
+        </span>
       </button>
     }
   </div>

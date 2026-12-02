@@ -6,7 +6,9 @@
       <span class="cinema-logo" aria-hidden="true">影</span>
       <div class="cinema-brand-copy">
         <h2 id="cinema-heading" class="cinema-title">Zodiac Cinema</h2>
-        <span class="cinema-sub">吉运电影 · Stream, rent or buy Chinese films</span>
+        <span class="cinema-sub"
+          >Stream, rent or buy Chinese films<small class="cinema-zh">吉运电影</small></span
+        >
       </div>
     </div>
 
@@ -51,7 +53,7 @@
         <div class="empty-state">
           <span class="empty-icon" aria-hidden="true">🎬</span>
           <strong>No films found</strong>
-          <p>Try a title, year, genre or element — e.g. “wuxia”, “2019” or “火”.</p>
+          <p>Try a title, year, genre or element — e.g. “wuxia”, “2019” or “fire”.</p>
           <button type="button" class="empty-btn" (click)="clearSearch()">Clear search</button>
         </div>
       }
@@ -69,7 +71,7 @@
         <span class="hero-fade" aria-hidden="true"></span>
 
         <div class="hero-content">
-          <span class="hero-kicker">精选 · Featured today</span>
+          <span class="hero-kicker">Featured today<small class="hero-kicker-zh">精选</small></span>
           <h3 class="hero-title">
             {{ featured.titleEn }}
             <small>{{ featured.titleZh }}</small>
@@ -78,7 +80,9 @@
             <span class="hero-rating">★ {{ featured.rating }}</span>
             <span>{{ featured.year }}</span>
             <span>{{ featured.genreEn }}</span>
-            <span class="hero-element">{{ elementSymbols[featured.element] }} element</span>
+            <span class="hero-element"
+              >{{ elementSymbols[featured.element] }} {{ featured.element }} element</span
+            >
           </div>
           <p class="hero-tagline">{{ featured.taglineEn }} · {{ featured.taglineZh }}</p>
 

@@ -30,9 +30,18 @@
 .lunar-tag,
 .force-tag,
 .section-mini-title,
-.zodiac-title-en span {
+.zodiac-title-zh span {
   font-size: 0.74rem;
   color: var(--wx-text-muted);
+}
+
+.zh-sub {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--wx-text-muted);
+  line-height: 1.25;
 }
 
 .bday-date-input {
@@ -61,15 +70,25 @@
 }
 
 .preset-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
   border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.07);
   color: var(--wx-text-secondary);
   border-radius: 999px;
   padding: 4px 11px;
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.15;
   cursor: pointer;
   transition: all 0.16s ease;
+}
+
+.preset-chip small {
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--wx-text-muted);
 }
 
 .preset-chip:hover {
@@ -140,18 +159,26 @@
   margin-bottom: 4px;
 }
 
-.zodiac-title-zh {
+.zodiac-title-en {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  letter-spacing: 0.06em;
+  font-size: 1.52rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   color: var(--wx-text);
 }
 
-.zodiac-title-en {
+.zodiac-title-zh {
   margin: 2px 0 0;
-  font-size: 0.86rem;
-  color: var(--wx-text-secondary);
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--brand-glow);
+}
+
+.zodiac-title-zh span {
+  font-family: var(--font-sans);
+  font-style: italic;
 }
 
 .force-grid {
@@ -199,17 +226,31 @@
   color: var(--wx-text);
 }
 
-.force-desc-zh {
+.force-desc-en {
   margin: 0;
   font-size: 0.8rem;
   font-weight: 500;
+  color: var(--wx-text);
+  line-height: 1.35;
 }
 
-.force-desc-en {
+.force-desc-zh {
   margin: 2px 0 0;
-  font-size: 0.74rem;
-  color: var(--wx-text-secondary);
-  line-height: 1.35;
+  font-size: 0.72rem;
+  color: var(--wx-text-muted);
+  line-height: 1.4;
+}
+
+.zh-seal {
+  text-align: center;
+}
+
+.badge-zh {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--wx-text-muted);
 }
 
 .traits-section {
@@ -228,17 +269,22 @@
 }
 
 .trait-chip {
+  display: inline-flex;
+  flex-direction: column;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--glass-border);
-  border-radius: 999px;
+  border-radius: 14px;
   padding: 4px 11px;
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .trait-chip small {
+  font-family: var(--font-serif);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
   color: var(--wx-text-muted);
-  margin-left: 3px;
 }
 
 .wx-cell-list {
@@ -260,7 +306,15 @@
 }
 
 .cell-val {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   font-weight: 700;
   color: var(--brand-glow);
   text-align: right;
+  line-height: 1.25;
+}
+
+.cell-key .zh-sub {
+  margin-top: 1px;
 }

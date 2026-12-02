@@ -3,12 +3,14 @@
 <section class="wx-card share-card" aria-labelledby="share-heading">
   <div class="share-header">
     <div>
-      <h2 id="share-heading" class="share-title">分享给好友 · Share to Socials</h2>
+      <h2 id="share-heading" class="share-title">
+        Share to Socials<small class="title-zh">分享给好友</small>
+      </h2>
       <span class="share-sub"
         >Link preserves your birthday, element, force &amp; current quote</span
       >
     </div>
-    <span class="zh-seal">朋友圈</span>
+    <span class="zh-seal">Moments<small class="zh-sub">朋友圈</small></span>
   </div>
 
   <div class="share-body">
@@ -23,9 +25,9 @@
       />
       <button type="button" class="copy-btn" (click)="onCopy()">
         @if (share.copied()) {
-          ✓ 已复制
+          ✓ Copied<small class="btn-zh">已复制</small>
         } @else {
-          复制 · Copy
+          Copy<small class="btn-zh">复制</small>
         }
       </button>
     </div>
@@ -34,7 +36,7 @@
     <div class="social-grid">
       <button type="button" class="social-item" (click)="onNativeShare()">
         <span class="social-circle circle-wx">💬</span>
-        <span class="social-label">微信/系统</span>
+        <span class="social-label">WeChat / System<small>微信 / 系统</small></span>
         <small>Share</small>
       </button>
 
@@ -59,7 +61,7 @@
 
     <!-- Moments / Social Caption Preview -->
     <div class="caption-preview">
-      <span class="caption-label">分享文案预览 · Social Preview</span>
+      <span class="caption-label">Social Preview<small class="zh-sub">分享文案预览</small></span>
       <p class="caption-text">{{ share.shareCaption() }}</p>
     </div>
   </div>
@@ -69,6 +71,6 @@
 @if (share.copied()) {
   <div class="wx-toast" role="status" aria-live="polite">
     <span class="toast-check">✓</span>
-    <span>已复制链接 · Link Copied</span>
+    <span>Link Copied<small class="zh-sub">已复制链接</small></span>
   </div>
 }

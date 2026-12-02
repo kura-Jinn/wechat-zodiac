@@ -33,7 +33,18 @@
 
     <span class="poster-hover" aria-hidden="true">
       <span class="play-circle">▶</span>
-      <span class="hover-meta">{{ item.year }} · ★ {{ item.rating }}</span>
+      <span class="hover-copy">
+        <strong class="hover-title">{{ item.titleEn }}</strong>
+        <span class="hover-zh">{{ item.titleZh }}</span>
+        <span class="hover-meta"> {{ item.year }} · ★ {{ item.rating }} · {{ item.genreEn }} </span>
+        <span class="hover-element"
+          >{{ elementSymbols[item.element] }} {{ item.element }} element</span
+        >
+        <span class="hover-tagline">{{ item.taglineEn }}</span>
+        <span class="hover-price">
+          Rent {{ formatUsd(pricing.rent.sd) }}+ · Buy {{ formatUsd(pricing.buy.sd) }}+
+        </span>
+      </span>
     </span>
 
     <div class="card-tools">
@@ -59,8 +70,8 @@
   </div>
 
   <div class="card-copy">
-    <strong class="card-zh">{{ item.titleZh }}</strong>
-    <span class="card-en">{{ item.titleEn }}</span>
+    <strong class="card-en">{{ item.titleEn }}</strong>
+    <span class="card-zh">{{ item.titleZh }}</span>
     <span class="card-meta">{{ item.genreEn }} · {{ item.year }}</span>
   </div>
 
@@ -68,6 +79,22 @@
     type="button"
     class="card-hit"
     (click)="open()"
-    [attr.aria-label]="'Open ' + item.titleEn + ' rent and buy options'"
+    [attr.aria-label]="
+      'Open ' +
+      item.titleEn +
+      ' (' +
+      item.titleZh +
+      ') — ' +
+      item.year +
+      ', rated ' +
+      item.rating +
+      ', ' +
+      item.genreEn +
+      '. Rent from ' +
+      formatUsd(pricing.rent.sd) +
+      ', buy from ' +
+      formatUsd(pricing.buy.sd) +
+      '.'
+    "
   ></button>
 </article>

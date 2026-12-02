@@ -1,6 +1,12 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { DragonFx } from '../../services/dragon-fx';
-import { ChineseMovie, ELEMENT_SYMBOLS, Movies } from '../../services/movies';
+import {
+  ChineseMovie,
+  ELEMENT_SYMBOLS,
+  formatUsd,
+  MOVIE_PRICING,
+  Movies,
+} from '../../services/movies';
 
 @Component({
   selector: 'app-movie-card',
@@ -16,6 +22,8 @@ export class MovieCard {
   private readonly dragonFx = inject(DragonFx);
 
   protected readonly elementSymbols = ELEMENT_SYMBOLS;
+  protected readonly formatUsd = formatUsd;
+  protected readonly pricing = MOVIE_PRICING;
   protected readonly entitlement = computed(() => this.movies.library()[this.movie().id]);
   protected readonly inList = computed(() => this.movies.isInMyList(this.movie().id));
 

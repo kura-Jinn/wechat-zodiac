@@ -18,9 +18,44 @@
   color: var(--wx-text);
 }
 
+.title-zh {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--wx-text-muted);
+}
+
 .share-sub {
   font-size: 0.74rem;
   color: var(--wx-text-muted);
+}
+
+.zh-sub {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--wx-text-muted);
+  line-height: 1.25;
+}
+
+.zh-seal {
+  text-align: center;
+}
+
+.zh-seal .zh-sub {
+  font-size: 0.54rem;
+}
+
+.btn-zh {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
 }
 
 .share-body {
@@ -47,12 +82,17 @@
 }
 
 .copy-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   border: 1px solid rgba(218, 198, 248, 0.36);
   background: linear-gradient(135deg, var(--brand-light), var(--brand));
   color: #fff;
   font-weight: 600;
   font-size: 0.82rem;
-  padding: 8px 16px;
+  line-height: 1.15;
+  padding: 7px 16px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -128,11 +168,25 @@
 .social-label {
   font-size: 0.74rem;
   font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.social-label small {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--wx-text-muted);
+  letter-spacing: 0.06em;
 }
 
 .social-item small {
   font-size: 0.68rem;
   color: var(--wx-text-muted);
+}
+
+.caption-label .zh-sub {
+  margin-top: 1px;
 }
 
 .caption-preview {

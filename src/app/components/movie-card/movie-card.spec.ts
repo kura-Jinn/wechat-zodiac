@@ -47,4 +47,16 @@ describe('MovieCard', () => {
     (compiled.querySelector('.tool-btn') as HTMLButtonElement).click();
     expect(movies.isInMyList('hero')).toBe(true);
   });
+
+  it('should expose richer details on the hover overlay', () => {
+    fixture.detectChanges();
+    const hover = fixture.nativeElement.querySelector('.poster-hover') as HTMLElement;
+
+    expect(hover.textContent).toContain('Hero');
+    expect(hover.textContent).toContain('英雄');
+    expect(hover.textContent).toContain('Wuxia · Visual Art');
+    expect(hover.textContent).toContain('Crimson');
+    expect(hover.textContent).toContain('$9.99');
+    expect(hover.textContent).toContain('$21.99');
+  });
 });

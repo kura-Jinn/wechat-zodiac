@@ -68,6 +68,15 @@ app-movie-card {
   color: var(--wx-text-muted);
 }
 
+.cinema-zh {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--wx-text-muted);
+  opacity: 0.8;
+}
+
 .cinema-search {
   display: flex;
   align-items: center;
@@ -190,6 +199,15 @@ app-movie-card {
   color: var(--wx-gold);
 }
 
+.hero-kicker-zh {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+
 .hero-title {
   margin: 5px 0 0;
   font-size: clamp(1.5rem, 4vw, 2.35rem);
@@ -226,6 +244,7 @@ app-movie-card {
 
 .hero-element {
   color: var(--brand-glow);
+  text-transform: capitalize;
 }
 
 .hero-tagline {

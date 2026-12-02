@@ -20,9 +20,44 @@
   color: var(--wx-text);
 }
 
+.title-zh {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--wx-text-muted);
+}
+
 .chat-sub {
   font-size: 0.74rem;
   color: var(--wx-text-muted);
+}
+
+.zh-sub {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--wx-text-muted);
+  line-height: 1.25;
+}
+
+.zh-seal {
+  text-align: center;
+}
+
+.zh-seal .zh-sub {
+  font-size: 0.54rem;
+}
+
+.bubble-zh {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
 }
 
 .chat-canvas {
@@ -146,26 +181,35 @@
   color: var(--wx-text-secondary);
 }
 
-.quote-zh {
+.quote-en {
   margin: 0 0 6px;
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 500;
   color: var(--wx-text);
+  line-height: 1.5;
+}
+
+.quote-zh {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--brand-glow);
   line-height: 1.55;
 }
 
 .quote-pinyin {
-  margin: 0 0 6px;
-  font-size: 0.76rem;
+  margin: 0;
+  font-size: 0.7rem;
   color: var(--wx-text-muted);
   font-style: italic;
+  line-height: 1.4;
 }
 
-.quote-en {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--wx-text-secondary);
+.badge-luck .zh-sub,
+.badge-focus .zh-sub {
+  font-size: 0.54rem;
+  line-height: 1.15;
 }
 
 .chat-footer {
@@ -181,15 +225,29 @@
 .quote-counter {
   font-size: 0.78rem;
   color: var(--wx-text-muted);
+  line-height: 1.25;
+}
+
+.btn-zh {
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
 }
 
 .wx-btn-green {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
   border: 1px solid rgba(218, 198, 248, 0.38);
   background: linear-gradient(135deg, var(--brand-light), var(--brand), var(--brand-dark));
   color: #fff;
   font-weight: 600;
   font-size: 0.86rem;
-  padding: 9px 18px;
+  line-height: 1.15;
+  padding: 7px 18px;
   border-radius: 999px;
   cursor: pointer;
   box-shadow:

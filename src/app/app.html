@@ -10,7 +10,11 @@
   <!-- Banner shown when opening someone's shared social link -->
   @if (share.fromSharedLink()) {
     <div class="shared-banner">
-      <span>🧧 来自好友分享的生肖运势 · Viewing a friend's shared zodiac card</span>
+      <span
+        >🧧 Viewing a friend’s shared zodiac card<small class="banner-zh"
+          >来自好友分享的生肖运势</small
+        ></span
+      >
       <button type="button" class="banner-close" (click)="share.dismissSharedBanner()">✕</button>
     </div>
   }
@@ -33,7 +37,8 @@
 
   <footer class="wx-footer">
     <span>WeChat Zodiac · Chinese Horoscope</span>
-    <span>生肖 · 五行 · 阴阳 · Angular Signals + Services</span>
+    <span>Zodiac · Five Elements · Yin-Yang · Angular Signals + Services</span>
+    <span class="footer-zh">生肖 · 五行 · 阴阳</span>
   </footer>
 
   <!-- Floating iPhone Liquid Glass Navigation Dock -->
@@ -43,11 +48,11 @@
       class="tab-btn"
       [class.active]="activeTab() === 'all'"
       (click)="setTab('all')"
-      title="All sections (发现)"
+      title="All sections"
     >
       <span class="tab-icon" aria-hidden="true">🧭</span>
-      <span class="tab-label">发现</span>
-      <span class="tab-sub">All</span>
+      <span class="tab-label">Discover</span>
+      <span class="tab-sub">发现</span>
     </button>
 
     <button
@@ -55,11 +60,11 @@
       class="tab-btn"
       [class.active]="activeTab() === 'zodiac'"
       (click)="setTab('zodiac')"
-      title="Birthday Zodiac, Element & Force (生肖)"
+      title="Birthday Zodiac, Element & Force"
     >
       <span class="tab-icon" aria-hidden="true">🐉</span>
-      <span class="tab-label">生肖</span>
-      <span class="tab-sub">Zodiac</span>
+      <span class="tab-label">Zodiac</span>
+      <span class="tab-sub">生肖</span>
     </button>
 
     <button
@@ -67,11 +72,11 @@
       class="tab-btn"
       [class.active]="activeTab() === 'movies'"
       (click)="setTab('movies')"
-      title="Zodiac Cinema (电影)"
+      title="Zodiac Cinema"
     >
       <span class="tab-icon" aria-hidden="true">🎬</span>
-      <span class="tab-label">电影</span>
-      <span class="tab-sub">Movies</span>
+      <span class="tab-label">Movies</span>
+      <span class="tab-sub">电影</span>
     </button>
 
     <button
@@ -79,11 +84,11 @@
       class="tab-btn"
       [class.active]="activeTab() === 'quote'"
       (click)="setTab('quote')"
-      title="Daily Horoscope Quote (签文)"
+      title="Daily Horoscope Quote"
     >
       <span class="tab-icon" aria-hidden="true">💬</span>
-      <span class="tab-label">签文</span>
-      <span class="tab-sub">Quote</span>
+      <span class="tab-label">Quote</span>
+      <span class="tab-sub">签文</span>
     </button>
 
     <button
@@ -91,11 +96,11 @@
       class="tab-btn"
       [class.active]="activeTab() === 'share'"
       (click)="setTab('share')"
-      title="Share to Socials (分享)"
+      title="Share to Socials"
     >
       <span class="tab-icon" aria-hidden="true">🔗</span>
-      <span class="tab-label">分享</span>
-      <span class="tab-sub">Share</span>
+      <span class="tab-label">Share</span>
+      <span class="tab-sub">分享</span>
     </button>
   </nav>
 </div>
