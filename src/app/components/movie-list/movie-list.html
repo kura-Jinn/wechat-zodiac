@@ -1,0 +1,57 @@
+@let userElement = horoscope.profile().element;
+
+<section class="wx-card movie-card" aria-labelledby="movies-heading">
+  <div class="movie-header">
+    <div>
+      <h2 id="movies-heading" class="movie-title">吉运电影 · Zodiac Cinema</h2>
+      <span class="movie-sub">点击电影召唤神龙 · Click a movie to summon Shenron</span>
+    </div>
+
+    <button
+      type="button"
+      class="filter-pill"
+      [class.active]="moviesService.filterByElement()"
+      (click)="onToggleFilter()"
+    >
+      @if (moviesService.filterByElement()) {
+        ✓ 仅看「{{ userElement.zh }}」行
+      } @else {
+        匹配「{{ userElement.zh }}」· Filter
+      }
+    </button>
+  </div>
+
+  <div class="movie-grid">
+    @for (movie of moviesService.movies(); track movie.id) {
+      @let isMatch = movie.element === userElement.key;
+      @let isSelected = moviesService.selectedMovieId() === movie.id;
+
+      <button
+        type="button"
+        class="movie-tile"
+        [class.matched]="isMatch"
+        [class.selected]="isSelected"
+        (click)="onMovieClick(movie, $event)"
+      >
+        <div class="poster-badge">
+          <span class="poster-char">{{ movie.posterChar }}</span>
+          <span class="poster-rating">★ {{ movie.rating }}</span>
+        </div>
+
+        <div class="movie-meta">
+          <div class="movie-name-row">
+            <strong class="movie-zh">{{ movie.titleZh }}</strong>
+            @if (isMatch) {
+              <span class="match-tag">{{ userElement.zh }}行契合</span>
+            }
+          </div>
+          <span class="movie-en">{{ movie.titleEn }} ({{ movie.year }})</span>
+          <span class="movie-genre">{{ movie.genreZh }} · {{ movie.genreEn }}</span>
+          <p class="movie-tagline">{{ movie.taglineZh }} · {{ movie.taglineEn }}</p>
+        </div>
+
+        <span class="dragon-cue" aria-hidden="true">🐉</span>
+      </button>
+    }
+  </div>
+</section>

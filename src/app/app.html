@@ -1,0 +1,97 @@
+<!-- Full-screen Chinese Dragon Flight Animation Layer -->
+<app-dragon-overlay />
+
+<div class="wx-shell">
+  <app-header-bar />
+
+  <!-- Banner shown when opening someone's shared social link -->
+  @if (share.fromSharedLink()) {
+    <div class="shared-banner">
+      <span>🧧 来自好友分享的生肖运势 · Viewing a friend's shared zodiac card</span>
+      <button type="button" class="banner-close" (click)="share.dismissSharedBanner()">✕</button>
+    </div>
+  }
+
+  <main class="wx-main" [attr.data-tab]="activeTab()">
+    <div class="col-primary">
+      <app-birthday-card class="panel-zodiac" />
+    </div>
+
+    <div class="col-secondary">
+      <app-quote-bubble class="panel-quote" />
+      <app-share-sheet class="panel-share" />
+    </div>
+
+    <div class="col-movies">
+      <app-movie-list class="panel-movies" />
+    </div>
+  </main>
+
+  <footer class="wx-footer">
+    <span>微信运势 · WeChat Chinese Zodiac</span>
+    <span>Liquid Glass #67468B · Angular Signals + Services</span>
+  </footer>
+
+  <!-- Floating iPhone Liquid Glass Navigation Dock -->
+  <nav class="wx-tabbar" aria-label="Liquid Glass navigation dock">
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'all'"
+      (click)="setTab('all')"
+      title="All sections (发现)"
+    >
+      <span class="tab-icon" aria-hidden="true">🧭</span>
+      <span class="tab-label">发现</span>
+      <span class="tab-sub">All</span>
+    </button>
+
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'zodiac'"
+      (click)="setTab('zodiac')"
+      title="Birthday Zodiac, Element & Force (生肖)"
+    >
+      <span class="tab-icon" aria-hidden="true">🐉</span>
+      <span class="tab-label">生肖</span>
+      <span class="tab-sub">Zodiac</span>
+    </button>
+
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'movies'"
+      (click)="setTab('movies')"
+      title="Zodiac Cinema (电影)"
+    >
+      <span class="tab-icon" aria-hidden="true">🎬</span>
+      <span class="tab-label">电影</span>
+      <span class="tab-sub">Movies</span>
+    </button>
+
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'quote'"
+      (click)="setTab('quote')"
+      title="Daily Horoscope Quote (签文)"
+    >
+      <span class="tab-icon" aria-hidden="true">💬</span>
+      <span class="tab-label">签文</span>
+      <span class="tab-sub">Quote</span>
+    </button>
+
+    <button
+      type="button"
+      class="tab-btn"
+      [class.active]="activeTab() === 'share'"
+      (click)="setTab('share')"
+      title="Share to Socials (分享)"
+    >
+      <span class="tab-icon" aria-hidden="true">🔗</span>
+      <span class="tab-label">分享</span>
+      <span class="tab-sub">Share</span>
+    </button>
+  </nav>
+</div>

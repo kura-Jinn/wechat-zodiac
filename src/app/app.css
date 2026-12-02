@@ -1,0 +1,166 @@
+.wx-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 104px;
+}
+
+.shared-banner {
+  max-width: 1020px;
+  width: calc(100% - 32px);
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(24, 15, 38, 0.76);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(200, 164, 246, 0.38);
+  color: var(--brand-glow);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.banner-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 2px 6px;
+}
+
+.wx-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 16px 16px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.col-primary,
+.col-secondary,
+.col-movies {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+@media (min-width: 840px) {
+  .wx-main[data-tab='all'] {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 16px 34px;
+  }
+
+  .wx-main[data-tab='all'] .col-movies {
+    grid-column: 1 / -1;
+  }
+}
+
+.wx-main[data-tab='zodiac'] .col-secondary,
+.wx-main[data-tab='zodiac'] .col-movies,
+.wx-main[data-tab='movies'] .col-primary,
+.wx-main[data-tab='movies'] .col-secondary,
+.wx-main[data-tab='quote'] .col-primary,
+.wx-main[data-tab='quote'] .col-movies,
+.wx-main[data-tab='quote'] .panel-share,
+.wx-main[data-tab='share'] .col-primary,
+.wx-main[data-tab='share'] .col-movies,
+.wx-main[data-tab='share'] .panel-quote {
+  display: none;
+}
+
+.wx-main[data-tab='zodiac'],
+.wx-main[data-tab='quote'],
+.wx-main[data-tab='share'] {
+  max-width: 680px;
+}
+
+.wx-footer {
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--wx-text-muted);
+}
+
+/* Dark iPhone Liquid Glass Floating Pill Dock (#67468B) */
+.wx-tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 480px);
+  z-index: 40;
+  background: linear-gradient(145deg, rgba(28, 19, 44, 0.8), rgba(14, 9, 24, 0.74));
+  backdrop-filter: blur(30px) saturate(210%);
+  -webkit-backdrop-filter: blur(30px) saturate(210%);
+  border: 1px solid rgba(218, 198, 248, 0.24);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(232, 218, 255, 0.28),
+    inset 0 -1px 2px rgba(103, 70, 139, 0.36),
+    0 16px 40px rgba(0, 0, 0, 0.64);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px;
+  gap: 4px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 999px;
+  color: var(--wx-text-secondary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tab-btn:hover:not(.active) {
+  background: rgba(103, 70, 139, 0.28);
+  color: var(--wx-text);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--brand-light), var(--brand));
+  color: #fff;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    0 6px 18px rgba(103, 70, 139, 0.65);
+}
+
+.tab-icon {
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.tab-label {
+  font-size: 0.68rem;
+  line-height: 1.15;
+}
+
+.tab-sub {
+  font-size: 0.58rem;
+  opacity: 0.82;
+  line-height: 1.1;
+}

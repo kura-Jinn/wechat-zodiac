@@ -1,0 +1,159 @@
+.dragon-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.click-burst {
+  position: fixed;
+  left: var(--sx);
+  top: var(--sy);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #ffd54f;
+  box-shadow: 0 0 32px rgba(255, 196, 46, 0.95), 0 0 56px rgba(41, 163, 77, 0.65);
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: burstOut 1.1s ease-out forwards;
+}
+
+.dragon-flight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  animation: dragonSoar 4.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.dragon-body-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 12px 26px rgba(18, 92, 42, 0.72))
+    drop-shadow(0 0 18px rgba(255, 205, 66, 0.55));
+  animation: dragonUndulate 0.85s ease-in-out infinite alternate;
+}
+
+.dragon-flight.facing-left .dragon-img {
+  transform: scaleX(-1);
+}
+
+.dragon-img {
+  width: 250px;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.shenron-speech {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff9e6;
+  background: rgba(20, 14, 34, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 213, 79, 0.85);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48), 0 0 14px rgba(255, 204, 66, 0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.shenron-speech::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: rgba(255, 213, 79, 0.85) transparent transparent;
+}
+
+.sparkle {
+  position: absolute;
+  color: #ffd54f;
+  font-size: 1rem;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255, 213, 79, 0.9);
+  animation: sparkleFade 1.05s ease-in-out infinite alternate;
+}
+
+.s1 {
+  left: -12px;
+  top: 24px;
+}
+
+.s2 {
+  left: -26px;
+  top: 70px;
+  color: #63e688;
+  animation-delay: 0.25s;
+}
+
+.s3 {
+  right: -8px;
+  bottom: 18px;
+  animation-delay: 0.45s;
+}
+
+@keyframes dragonSoar {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sx), var(--sy), 0) scale(0.32) rotate(-10deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(var(--sx), calc(var(--sy) - 26px), 0) scale(1.02) rotate(-4deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(var(--mx), var(--my), 0) scale(1.14) rotate(3deg);
+  }
+  88% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ex), var(--ey), 0) scale(0.8) rotate(-8deg);
+  }
+}
+
+@keyframes dragonUndulate {
+  from {
+    transform: translate(-50%, -50%) translateY(-8px) skewY(-2deg);
+  }
+  to {
+    transform: translate(-50%, -50%) translateY(8px) skewY(2deg);
+  }
+}
+
+@keyframes burstOut {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(4);
+  }
+}
+
+@keyframes sparkleFade {
+  from {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.26);
+  }
+}

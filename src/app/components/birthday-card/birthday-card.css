@@ -1,0 +1,264 @@
+.bday-card {
+  overflow: hidden;
+}
+
+.bday-input-row,
+.wx-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--wx-border);
+}
+
+.bday-input-row {
+  padding: 14px 16px;
+}
+
+.bday-label-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.bday-label {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.bday-sub,
+.preset-hint,
+.lunar-tag,
+.force-tag,
+.section-mini-title,
+.zodiac-title-en span {
+  font-size: 0.74rem;
+  color: var(--wx-text-muted);
+}
+
+.bday-date-input {
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(12, 7, 20, 0.65);
+  color: var(--wx-text);
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bday-date-input:focus {
+  outline: 2px solid var(--brand-glow);
+  background: rgba(20, 12, 32, 0.88);
+}
+
+.preset-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+  background: rgba(103, 70, 139, 0.16);
+  border-bottom: 1px solid var(--wx-border);
+}
+
+.preset-chip {
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--wx-text-secondary);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.preset-chip:hover {
+  border-color: var(--brand-glow);
+  color: var(--wx-text);
+}
+
+.preset-chip.active {
+  background: linear-gradient(135deg, var(--brand-light), var(--brand));
+  border-color: rgba(218, 198, 248, 0.45);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(103, 70, 139, 0.6);
+}
+
+.zodiac-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 16px 14px;
+}
+
+.zodiac-emblem {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(200, 164, 246, 0.45);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 10px 26px rgba(0, 0, 0, 0.44);
+}
+
+.emblem-char {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.emblem-emoji {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(22, 14, 34, 0.94);
+  border: 1px solid rgba(226, 210, 252, 0.3);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+}
+
+.zodiac-identity {
+  min-width: 0;
+}
+
+.identity-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.zodiac-title-zh {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--wx-text);
+}
+
+.zodiac-title-en {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  color: var(--wx-text-secondary);
+}
+
+.force-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 16px 14px;
+}
+
+@media (max-width: 440px) {
+  .force-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.force-box {
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.force-yinyang {
+  background: rgba(103, 70, 139, 0.24);
+}
+
+.force-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.force-char {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brand-glow);
+}
+
+.force-name {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  color: var(--wx-text);
+}
+
+.force-desc-zh {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.force-desc-en {
+  margin: 2px 0 0;
+  font-size: 0.74rem;
+  color: var(--wx-text-secondary);
+  line-height: 1.35;
+}
+
+.traits-section {
+  padding: 0 16px 14px;
+}
+
+.section-mini-title {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.trait-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trait-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.trait-chip small {
+  color: var(--wx-text-muted);
+  margin-left: 3px;
+}
+
+.wx-cell-list {
+  border-top: 1px solid var(--wx-border);
+  background: rgba(9, 5, 16, 0.32);
+}
+
+.wx-cell {
+  padding: 11px 16px;
+  font-size: 0.84rem;
+}
+
+.wx-cell:last-child {
+  border-bottom: none;
+}
+
+.cell-key {
+  color: var(--wx-text-secondary);
+}
+
+.cell-val {
+  font-weight: 700;
+  color: var(--brand-glow);
+  text-align: right;
+}

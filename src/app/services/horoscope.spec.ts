@@ -1,0 +1,40 @@
+import { TestBed } from '@angular/core/testing';
+import { Horoscope } from './horoscope';
+
+describe('Horoscope', () => {
+  let service: Horoscope;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(Horoscope);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+
+  it('should calculate Yang Earth Tiger for 1998-05-14', () => {
+    service.setBirthday('1998-05-14');
+    const profile = service.profile();
+    expect(profile.animal.zh).toBe('虎');
+    expect(profile.element.zh).toBe('土');
+    expect(profile.force.zh).toBe('阳');
+    expect(profile.titleZh).toBe('阳土虎');
+  });
+
+  it('should respect Lunar New Year boundary for Jan birthdays', () => {
+    // 2000 Lunar New Year was Feb 5, so Jan 20, 2000 belongs to 1999 (Yin Earth Rabbit)
+    service.setBirthday('2000-01-20');
+    const profile = service.profile();
+    expect(profile.lunarYear).toBe(1999);
+    expect(profile.animal.zh).toBe('兔');
+    expect(profile.element.zh).toBe('土');
+    expect(profile.force.zh).toBe('阴');
+  });
+
+  it('should change quote index when drawing a new random quote', () => {
+    const before = service.quoteIndex();
+    service.drawRandomQuote();
+    expect(service.quoteIndex()).not.toBe(before);
+  });
+});

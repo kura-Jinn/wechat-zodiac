@@ -1,0 +1,115 @@
+@let p = horoscope.profile();
+
+<section class="wx-card bday-card" aria-labelledby="zodiac-heading">
+  <!-- Birthday Picker Row (WeChat Cell Style) -->
+  <div class="bday-input-row">
+    <div class="bday-label-wrap">
+      <label for="bday-input" class="bday-label">生辰日期</label>
+      <span class="bday-sub">Your Birthday</span>
+    </div>
+    <input
+      id="bday-input"
+      type="date"
+      class="bday-date-input"
+      [value]="horoscope.birthday()"
+      min="1930-01-01"
+      max="2035-12-31"
+      (input)="onBirthdayChange($event)"
+    />
+  </div>
+
+  <!-- Quick Sample Presets -->
+  <div class="preset-bar">
+    <span class="preset-hint">快速体验 · Try:</span>
+    @for (item of quickPresets; track item.date) {
+      <button
+        type="button"
+        class="preset-chip"
+        [class.active]="horoscope.birthday() === item.date"
+        (click)="applyPreset(item.date)"
+      >
+        {{ item.labelZh }}
+      </button>
+    }
+  </div>
+
+  <!-- Chinese Zodiac Hero Showcase -->
+  <div class="zodiac-hero">
+    <div
+      class="zodiac-emblem"
+      [style.background]="p.element.softBg"
+      [style.borderColor]="p.element.color"
+    >
+      <span class="emblem-char" [style.color]="p.element.color">{{ p.animal.zh }}</span>
+      <span class="emblem-emoji" aria-hidden="true">{{ p.animal.emoji }}</span>
+    </div>
+
+    <div class="zodiac-identity">
+      <div class="identity-top">
+        <span class="zh-seal">本命生肖</span>
+        <span class="lunar-tag">农历 {{ p.lunarYear }} · 地支「{{ p.animal.branchZh }}」</span>
+      </div>
+      <h2 id="zodiac-heading" class="zodiac-title-zh">{{ p.titleZh }}</h2>
+      <p class="zodiac-title-en">
+        {{ p.titleEn }} · <span>{{ p.animal.pinyin }}</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Zodiac Animal, Wu Xing Element & Yin/Yang Force Grid -->
+  <div class="force-grid">
+    <!-- Element Card (五行) -->
+    <div class="force-box" [style.background]="p.element.softBg">
+      <div class="force-header">
+        <span class="force-tag">五行 · Element</span>
+        <span class="force-char" [style.color]="p.element.color">{{ p.element.zh }}</span>
+      </div>
+      <strong class="force-name" [style.color]="p.element.color">
+        {{ p.element.en }} ({{ p.element.pinyin }})
+      </strong>
+      <p class="force-desc-zh">{{ p.element.forceZh }}</p>
+      <p class="force-desc-en">{{ p.element.forceEn }}</p>
+    </div>
+
+    <!-- Yin/Yang Force Card (阴阳) -->
+    <div class="force-box force-yinyang">
+      <div class="force-header">
+        <span class="force-tag">阴阳 · Cosmic Force</span>
+        <span class="force-char">{{ p.force.symbol }} {{ p.force.zh }}</span>
+      </div>
+      <strong class="force-name">
+        {{ p.force.en }} ({{ p.force.pinyin }})
+      </strong>
+      <p class="force-desc-zh">{{ p.force.summaryZh }}</p>
+      <p class="force-desc-en">{{ p.force.summaryEn }}</p>
+    </div>
+  </div>
+
+  <!-- Personality Traits -->
+  <div class="traits-section">
+    <span class="section-mini-title">性格特质 · Zodiac Traits</span>
+    <div class="trait-chips">
+      @for (traitZh of p.animal.traitsZh; track traitZh; let i = $index) {
+        <span class="trait-chip">
+          {{ traitZh }} <small>{{ p.animal.traitsEn[i] }}</small>
+        </span>
+      }
+    </div>
+  </div>
+
+  <!-- WeChat Grouped Info Cells (Dragon Flight Target Table) -->
+  <div class="wx-cell-list" data-dragon-target="table">
+    <div class="wx-cell">
+      <span class="cell-key">幸运数字 · Lucky Numbers</span>
+      <span class="cell-val">{{ p.animal.luckyNumbers.join(' · ') }}</span>
+    </div>
+    <div class="wx-cell">
+      <span class="cell-key">幸运色 · Lucky Color</span>
+      <span class="cell-val">{{ p.animal.luckyColorZh }} · {{ p.animal.luckyColorEn }}</span>
+    </div>
+    <div class="wx-cell">
+      <span class="cell-key">三合贵人 · Best Allies</span>
+      <span class="cell-val">{{ p.animal.alliesZh }} ({{ p.animal.alliesEn }})</span>
+    </div>
+  </div>
+</section>

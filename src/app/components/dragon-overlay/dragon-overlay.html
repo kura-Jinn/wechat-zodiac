@@ -1,0 +1,41 @@
+<div class="dragon-stage" aria-live="polite">
+  @for (flight of dragonFx.flights(); track flight.id) {
+    <!-- Golden Dragon Ball Summon Burst at Click Point -->
+    <span
+      class="click-burst"
+      [style.--sx.px]="flight.startX"
+      [style.--sy.px]="flight.startY"
+    ></span>
+
+    <!-- Flying DBZ Shenron -->
+    <div
+      class="dragon-flight"
+      [class.facing-left]="flight.facingLeft"
+      [style.--sx.px]="flight.startX"
+      [style.--sy.px]="flight.startY"
+      [style.--mx.px]="flight.midX"
+      [style.--my.px]="flight.midY"
+      [style.--ex.px]="flight.endX"
+      [style.--ey.px]="flight.endY"
+    >
+      <div class="dragon-body-wrap">
+        <!-- Shenron English Movie Speech Bubble (Silent) -->
+        <div class="shenron-speech">
+          <span class="speech-text">“{{ flight.titleEn }}”</span>
+        </div>
+
+        <!-- Golden Lightning & Energy Sparkles -->
+        <span class="sparkle s1" aria-hidden="true">⚡</span>
+        <span class="sparkle s2" aria-hidden="true">✦</span>
+        <span class="sparkle s3" aria-hidden="true">⚡</span>
+
+        <!-- User's Transparent Shenron Image -->
+        <img
+          src="shenron.png"
+          [alt]="'Shenron announcing ' + flight.titleEn"
+          class="dragon-img"
+        />
+      </div>
+    </div>
+  }
+</div>
