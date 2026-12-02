@@ -5,6 +5,8 @@ describe('Horoscope', () => {
   let service: Horoscope;
 
   beforeEach(() => {
+    window.localStorage.removeItem('wx-zodiac-birthday');
+    window.localStorage.removeItem('wx-zodiac-quote');
     TestBed.configureTestingModule({});
     service = TestBed.inject(Horoscope);
   });
@@ -36,5 +38,19 @@ describe('Horoscope', () => {
     const before = service.quoteIndex();
     service.drawRandomQuote();
     expect(service.quoteIndex()).not.toBe(before);
+  });
+
+  it('should restore the saved birthday and quote after a reload', () => {
+    service.setBirthday('1988-08-18');
+    service.setQuoteIndex(2);
+
+    // A fresh service instance simulates reloading the page.
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const reloaded = TestBed.inject(Horoscope);
+
+    expect(reloaded.birthday()).toBe('1988-08-18');
+    expect(reloaded.quoteIndex()).toBe(2);
+    expect(reloaded.profile().animal.zh).toBe('龙');
   });
 });

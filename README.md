@@ -1,59 +1,247 @@
-# WechatZodiac
+# 微信运势 · WeChat Chinese Zodiac
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A responsive, WeChat-inspired Chinese zodiac app built with **Angular 22**, **standalone
+components**, **signals** and **services**. It combines a live clock, real weather, a Chinese
+horoscope quote, Wu Xing (five elements), Yin/Yang force, Chinese cinema, and a shareable social
+fortune card.
 
-## Development server
+> 本命生肖 · 五行 · 阴阳 · 每日签文 · 吉运电影
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Requirement                             | Where it lives                                                                               |
+| --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Chinese UI with Chinese characters      | Every view — nav, cards, chat bubbles, seals                                                 |
+| Responsive layout                       | Mobile-first CSS, 840 px two-column layout, floating dock                                    |
+| New Angular (v22, standalone + signals) | `src/app/**`                                                                                 |
+| Services with signals                   | `Clock`, `Weather`, `Horoscope`, `Movies`, `Share`, `Theme`, `DragonFx`                      |
+| WeChat visual language                  | Sticky capsule nav, grouped cell list, chat canvas, 朋友圈 share sheet                       |
+| Live date & time                        | `Clock` service → `HeaderBar` (updates every second, plus 时辰)                              |
+| Main weather condition                  | `Weather` service → Open-Meteo current weather, city picker, geolocation                     |
+| Random horoscope quote                  | `Horoscope` service → `QuoteBubble` (draw again, luck + focus badges)                        |
+| Zodiac animal + element + force         | `Horoscope` computes from the birthday                                                       |
+| Shareable social link                   | `Share` service → `?bday=YYYY-MM-DD&q=N`, X / WhatsApp / Telegram / native share             |
+| Movie service                           | `Movies` service → 10 Chinese films sorted by the user's element, filter, Shenron easter egg |
+| Static hosting                          | `.github/workflows/deploy.yml` for GitHub Pages                                              |
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Quick start
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Requirements: **Node.js 22+** and npm.
 
 ```bash
-ng test
+npm install
+npm start          # http://localhost:4200
+npm test           # Vitest unit tests
+npm run build      # production bundle in dist/wechat-zodiac/browser
 ```
 
-## Running end-to-end tests
+There are no API keys. Weather comes from the free
+[Open-Meteo](https://open-meteo.com/) API.
 
-For end-to-end (e2e) testing, run:
+---
+
+## Project structure
+
+```text
+src/
+├── index.html                     # zh-CN document, fonts, social meta
+├── styles.css                     # Liquid Glass design tokens + themes
+└── app/
+    ├── app.ts / app.html / app.css  # shell, tab routing, layout
+    ├── app.config.ts                # providers: router + HttpClient
+    ├── components/
+    │   ├── header-bar/              # WeChat nav, live clock, weather, theme switch
+    │   ├── birthday-card/           # birthday input, zodiac, element, force, traits
+    │   ├── quote-bubble/            # WeChat chat-style daily fortune
+    │   ├── share-sheet/             # deep link + social actions + preview
+    │   ├── movie-list/              # Chinese cinema grid
+    │   └── dragon-overlay/          # Shenron flight easter egg
+    └── services/
+        ├── clock.ts                 # interval → signal<Date> → computed time/date/时辰
+        ├── weather.ts               # HttpClient → Open-Meteo → weather signals
+        ├── horoscope.ts             # zodiac math, quotes, localStorage persistence
+        ├── movies.ts                # movie data + element sorting/filtering
+        ├── share.ts                 # URL state, captions, native/clipboard sharing
+        ├── theme.ts                 # violet / midnight theme + persistence
+        └── dragon-fx.ts             # click coordinates → dragon flight state
+```
+
+---
+
+## Architecture: the flow (service → component → view → back)
+
+The app follows one predictable loop for every feature:
+
+```text
+                 inject()                 signal() / computed()              template
+  UI event  ──────────────▶  Component  ──────────────────────▶  Service  ──────────▶  View
+     ▲                          │                                   │                    │
+     │                          └──────────── action ───────────────┘                    │
+     └─────────────────────────  reactive update (signal)  ◀─────────────────────────────┘
+```
+
+### 1. Birthday → zodiac card
+
+1. `birthday-card.html` binds `<input type="date">` to `onBirthdayChange()`.
+2. The component calls `horoscope.setBirthday(value)` (the **terug / back** step).
+3. `Horoscope` writes `_birthday`, derives `profile` with `computed()`:
+   - lunar year (Lunar New Year boundary table, 1930–2035),
+   - animal (`(lunarYear - 1900) % 12`),
+   - Wu Xing element from the heavenly stem,
+   - Yin/Yang force from year parity.
+4. Every template reading `horoscope.profile()` re-renders automatically. No manual subscriptions.
+
+### 2. Quote → WeChat chat bubble
+
+1. `QuoteBubble` reads `horoscope.currentQuote()`.
+2. “再抽一签” calls `horoscope.drawRandomQuote()`.
+3. `_quoteIndex` changes → `currentQuote` recomputes → the chat bubble and the share link update.
+
+### 3. Weather → header strip
+
+1. `HeaderBar.ngOnInit()` loads the default city.
+2. `Weather.loadCity()` calls Open-Meteo through `HttpClient` and writes temperature/condition
+   signals.
+3. The template reads `weather.loading()`, `weather.temperature()`, `weather.icon()`, etc.
+4. City dropdown and geolocation button call back into the service.
+
+### 4. Movie → Shenron
+
+1. `MovieList` reads `movies.movies()`, already sorted so the user's element comes first.
+2. Clicking a tile calls `movies.selectMovie(id)` **and** `dragonFx.launchFromEvent(event, …)`.
+3. The overlay component renders `dragonFx.flights()` with CSS custom properties for the flight path.
+
+### 5. Share → deep link
+
+1. `Share.shareUrl` is a `computed()` over the birthday and quote signals:
+   `https://host/?bday=1998-05-14&q=2`.
+2. `App.ngOnInit()` calls `share.syncFromUrl()`.
+3. If `?bday=` is present, it calls `horoscope.setBirthday()`; `?q=` sets the quote index.
+4. Birthday and quote are also persisted to `localStorage`, so a normal refresh keeps the card.
+5. A friend opening the link sees a “来自好友分享” banner and the exact same fortune card.
+
+---
+
+## Manual setup, refinement and concepts
+
+This project was intentionally built in two layers, matching the assignment’s “manual setup +
+agent refinement” workflow:
+
+### Manual / configuration layer
+
+- Angular CLI project initialisation, `angular.json`, `tsconfig*.json`, Prettier, VS Code files.
+- `app.config.ts` providers (`provideRouter`, `provideHttpClient`).
+- CSS design system: colour tokens, Liquid Glass surfaces, WeChat navigation patterns.
+- Data modelling: 12 animals, 5 elements, Yin/Yang forces, quotes, 10 films.
+- Test setup with Vitest and Angular’s `TestBed`.
+
+### Agent refinement layer
+
+- Split the shell into focused standalone components.
+- Moved all state into signal-based services and replaced manual change detection with `computed()`.
+- Added lunar-year boundary handling, persistence, URL deep-linking, accessibility labels and
+  responsive breakpoints.
+- Added unit tests for the zodiac math, element sorting, drag(on) overlay, theme and services.
+
+### Concepts to understand
+
+- **Signal**: a reactive value (`signal()`), **computed**: a derived value that recalculates lazily,
+  **effect**: a side effect (used by `Theme` to update the DOM and `<meta theme-color>`).
+- **Service**: a singleton class provided at root via Angular 22’s `@Service()` decorator.
+- **Dependency injection**: components call `inject(Service)` instead of constructing it.
+- **Standalone component**: no `NgModule`; components import what they use directly.
+- **SSR safety**: services guard `typeof window` / `document`, so the same code can run on a server.
+- **Pure functions for domain logic**: `computeLunarYear()` is deterministic and easy to test.
+
+---
+
+## Zodiac calculation details
+
+- **Animal**: 1900 was a Rat year, so `(lunarYear - 1900) % 12` selects from Rat → Pig.
+- **Lunar year**: January/February birthdays before that year’s Lunar New Year belong to the
+  previous year. Accurate dates for 1930–2035 are stored in `LUNAR_NEW_YEAR_MD`.
+- **Element (五行)**: derived from the year’s heavenly stem — `0/1 Metal`, `2/3 Water`,
+  `4/5 Wood`, `6/7 Fire`, `8/9 Earth`.
+- **Force (阴阳)**: even lunar years are Yang, odd years are Yin.
+- Example: `1998-05-14` → 阳土虎 (Yang Earth Tiger).
+- Edge case: `2000-01-20` → lunar year 1999 → 阴土兔 (Yin Earth Rabbit).
+
+This is the popular year-based system. A full BaZi reading also uses month, day and hour pillars;
+the UI keeps the year pillar so it stays fast and understandable.
+
+---
+
+## Share link format
+
+```text
+https://<your-domain>/?bday=1998-05-14&q=2
+```
+
+- `bday` must match `YYYY-MM-DD`; invalid values are ignored.
+- `q` is the quote index within that animal's four quotes.
+- `Share.shareCaption()` builds the Chinese + English social caption.
+- `Share.nativeShare()` uses the Web Share API when available (mobile) and falls back to clipboard.
+- X, WhatsApp and Telegram use their official share intent URLs.
+
+Because state is in the URL, the link is fully static and works on GitHub Pages, Netlify, Vercel or
+any plain file host.
+
+---
+
+## Deployment (GitHub Pages)
+
+The workflow in `.github/workflows/deploy.yml`:
+
+1. installs dependencies with `npm ci`,
+2. builds with `--base-href "/<repository-name>/"`,
+3. copies `index.html` to `404.html` for SPA routing,
+4. uploads and deploys the artifact to GitHub Pages.
+
+### One-time setup
 
 ```bash
-ng e2e
+# from this folder, after creating an empty repo on github.com
+git remote add origin git@github.com:<your-user>/<your-repo>.git
+git add .
+git commit -m "Build WeChat Chinese Zodiac Angular app"
+git push -u origin main
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Then open **Settings → Pages → Build and deployment** and choose **GitHub Actions**. The next push
+to `main` (or a manual “Run workflow”) publishes the site at:
 
-## Additional Resources
+```text
+https://<your-user>.github.io/<your-repo>/
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Static hosting alternatives: `npm run build` and upload `dist/wechat-zodiac/browser` to Netlify,
+Cloudflare Pages, Vercel or any static server. No server-side code is required.
+
+> If the app is hosted at a custom domain or a user page (`<user>.github.io`), change the
+> `--base-href` in the workflow to `/`.
+
+---
+
+## Scripts
+
+| Command                          | Purpose                         |
+| -------------------------------- | ------------------------------- |
+| `npm start`                      | Dev server with live reload     |
+| `npm run build`                  | Optimised production build      |
+| `npm test`                       | Unit tests (Vitest)             |
+| `npm run watch`                  | Development build in watch mode |
+| `npx ng generate component name` | Scaffold a component            |
+
+---
+
+## Notes
+
+- The date input supports 1930–2035 because the Lunar New Year table covers that range.
+- Weather falls back to an offline “微风晴 / Mild & Clear” state if the network or geolocation fails.
+- Posters in `public/posters` are illustrative assets; replace them with licensed artwork before
+  commercial use.
+- `prefers-reduced-motion` is respected by the dragon/overlay animations.

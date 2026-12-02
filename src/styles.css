@@ -32,8 +32,7 @@
   --glass-border: rgba(232, 218, 255, 0.22);
   --glass-border-strong: rgba(240, 230, 255, 0.34);
   --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 2px rgba(45, 37, 61, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 2px rgba(45, 37, 61, 0.32),
     0 18px 42px rgba(24, 14, 38, 0.42);
 
   --wx-bg: #67468b;
@@ -48,7 +47,8 @@
   --wx-gold: #f5cc66;
   --wx-radius: 24px;
   --wx-radius-sm: 14px;
-  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
+  --font-sans:
+    'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
 }
@@ -68,8 +68,7 @@
   --glass-border: rgba(212, 196, 240, 0.14);
   --glass-border-strong: rgba(222, 208, 248, 0.22);
   --glass-shadow:
-    inset 0 1px 0 rgba(232, 220, 255, 0.2),
-    inset 0 -1px 2px rgba(45, 37, 61, 0.45),
+    inset 0 1px 0 rgba(232, 220, 255, 0.2), inset 0 -1px 2px rgba(45, 37, 61, 0.45),
     0 22px 52px rgba(0, 0, 0, 0.62);
 
   --wx-bg: #2d253d;
@@ -85,6 +84,18 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Accessibility: stop decorative motion for users who ask for less of it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 html,
@@ -117,7 +128,9 @@ select {
   border-radius: var(--wx-radius);
   border: 1px solid var(--glass-border-strong);
   box-shadow: var(--glass-shadow);
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .wx-card::before {

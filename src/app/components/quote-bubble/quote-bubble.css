@@ -82,7 +82,9 @@
   color: #fff;
   font-family: var(--font-serif);
   font-weight: 700;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 6px 16px rgba(103, 70, 139, 0.55);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    0 6px 16px rgba(103, 70, 139, 0.55);
 }
 
 .avatar-self {
@@ -104,14 +106,18 @@
   color: #fff;
   max-width: 82%;
   border: 1px solid rgba(218, 198, 248, 0.35);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32), 0 8px 22px rgba(103, 70, 139, 0.45);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    0 8px 22px rgba(103, 70, 139, 0.45);
 }
 
 .bubble-other {
   background: rgba(255, 255, 255, 0.09);
   color: var(--wx-text);
   border: 1px solid var(--glass-border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 22px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 .quote-badges {
@@ -186,13 +192,19 @@
   padding: 9px 18px;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), 0 8px 20px rgba(103, 70, 139, 0.55);
-  transition: transform 0.14s ease, box-shadow 0.16s ease;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.38),
+    0 8px 20px rgba(103, 70, 139, 0.55);
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.16s ease;
 }
 
 .wx-btn-green:hover {
   transform: translateY(-1px);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 10px 26px rgba(103, 70, 139, 0.7);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.48),
+    0 10px 26px rgba(103, 70, 139, 0.7);
 }
 
 .wx-btn-green:active {
