@@ -1,81 +1,123 @@
-@let userElement = horoscope.profile().element;
+@let featured = movies.featuredMovie();
 
-<section class="wx-card movie-card" aria-labelledby="movies-heading">
-  <div class="movie-header">
-    <div>
-      <h2 id="movies-heading" class="movie-title">吉运电影 · Zodiac Cinema</h2>
-      <span class="movie-sub"
-        >点击电影召唤神龙 · Click for Shenron · Rent {{ rentFrom }}+ / Buy {{ buyFrom }}+</span
-      >
+<section class="cinema" aria-labelledby="cinema-heading">
+  <header class="cinema-head">
+    <div class="cinema-brand">
+      <span class="cinema-logo" aria-hidden="true">影</span>
+      <div class="cinema-brand-copy">
+        <h2 id="cinema-heading" class="cinema-title">Zodiac Cinema</h2>
+        <span class="cinema-sub">吉运电影 · Stream, rent or buy Chinese films</span>
+      </div>
     </div>
 
-    <button
-      type="button"
-      class="filter-pill"
-      [class.active]="moviesService.filterByElement()"
-      (click)="onToggleFilter()"
-    >
-      @if (moviesService.filterByElement()) {
-        ✓ 仅看「{{ userElement.zh }}」行
-      } @else {
-        匹配「{{ userElement.zh }}」· Filter
-      }
-    </button>
-  </div>
-
-  <div class="movie-grid">
-    @for (movie of moviesService.movies(); track movie.id) {
-      @let isMatch = movie.element === userElement.key;
-      @let isSelected = moviesService.selectedMovieId() === movie.id;
-
-      <article class="movie-tile" [class.matched]="isMatch" [class.selected]="isSelected">
+    <div class="cinema-search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        #searchInput
+        type="search"
+        class="search-input"
+        [value]="movies.searchQuery()"
+        (input)="onSearch($event)"
+        placeholder="Search titles, genres, years…"
+        aria-label="Search movies by title, genre, year or element"
+      />
+      @if (movies.searchQuery()) {
         <button
           type="button"
-          class="movie-main"
-          (click)="onMovieClick(movie, $event)"
-          [attr.aria-label]="'Summon Shenron for ' + movie.titleEn"
+          class="search-clear"
+          (click)="clearSearch()"
+          aria-label="Clear movie search"
         >
-          <div class="poster-frame">
-            @if (movie.posterUrl) {
-              <img
-                [src]="movie.posterUrl"
-                [alt]="movie.titleEn + ' movie poster'"
-                class="poster-img"
-                loading="lazy"
-              />
-            } @else {
-              <span class="poster-char">{{ movie.posterChar }}</span>
-            }
-            <span class="poster-rating">★ {{ movie.rating }}</span>
-          </div>
-
-          <div class="movie-meta">
-            <div class="movie-name-row">
-              <strong class="movie-zh">{{ movie.titleZh }}</strong>
-              @if (isMatch) {
-                <span class="match-tag">{{ userElement.zh }}行契合</span>
-              }
-              @if (moviesService.library()[movie.id]; as entitlement) {
-                <span class="owned-tag">
-                  {{ entitlement === 'owned' ? '已购 · Owned' : '已租 · Rented' }}
-                </span>
-              }
-            </div>
-            <span class="movie-en">{{ movie.titleEn }} ({{ movie.year }})</span>
-            <span class="movie-genre">{{ movie.genreZh }} · {{ movie.genreEn }}</span>
-            <p class="movie-tagline">{{ movie.taglineZh }} · {{ movie.taglineEn }}</p>
-          </div>
-
-          <span class="dragon-cue" aria-hidden="true">🐉</span>
+          ✕
         </button>
+      }
+    </div>
+  </header>
 
-        <div class="movie-actions">
-          <span class="price-from">Rent {{ rentFrom }} · Buy {{ buyFrom }}</span>
-          <button type="button" class="watch-btn" (click)="onWatchOptions(movie)">
-            🎟️ Rent / Buy
-          </button>
+  @if (movies.hasSearch()) {
+    <div class="search-results">
+      <div class="results-head">
+        <h3 class="results-title">Results for “{{ movies.searchQuery() }}”</h3>
+        <span class="results-count">{{ movies.searchResults().length }} films</span>
+      </div>
+
+      @if (movies.searchResults().length) {
+        <div class="results-grid">
+          @for (movie of movies.searchResults(); track movie.id) {
+            <app-movie-card [movie]="movie" />
+          }
         </div>
-      </article>
+      } @else {
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">🎬</span>
+          <strong>No films found</strong>
+          <p>Try a title, year, genre or element — e.g. “wuxia”, “2019” or “火”.</p>
+          <button type="button" class="empty-btn" (click)="clearSearch()">Clear search</button>
+        </div>
+      }
+    </div>
+  } @else {
+    @if (featured) {
+      <div class="cinema-hero">
+        <div class="hero-bg">
+          @if (featured.posterUrl) {
+            <img [src]="featured.posterUrl" [alt]="featured.titleEn + ' featured poster'" />
+          } @else {
+            <span class="hero-char" aria-hidden="true">{{ featured.posterChar }}</span>
+          }
+        </div>
+        <span class="hero-fade" aria-hidden="true"></span>
+
+        <div class="hero-content">
+          <span class="hero-kicker">精选 · Featured today</span>
+          <h3 class="hero-title">
+            {{ featured.titleEn }}
+            <small>{{ featured.titleZh }}</small>
+          </h3>
+          <div class="hero-meta">
+            <span class="hero-rating">★ {{ featured.rating }}</span>
+            <span>{{ featured.year }}</span>
+            <span>{{ featured.genreEn }}</span>
+            <span class="hero-element">{{ elementSymbols[featured.element] }} element</span>
+          </div>
+          <p class="hero-tagline">{{ featured.taglineEn }} · {{ featured.taglineZh }}</p>
+
+          <div class="hero-actions">
+            <button type="button" class="hero-play" (click)="openFeatured(featured)">
+              ▶ Watch options
+            </button>
+            <button type="button" class="hero-list" (click)="toggleFeaturedList(featured)">
+              {{ movies.myList().includes(featured.id) ? '✓ In My List' : '＋ My List' }}
+            </button>
+            <button
+              type="button"
+              class="hero-dragon"
+              (click)="summonFeatured(featured, $event)"
+              title="Summon Shenron"
+              aria-label="Summon Shenron"
+            >
+              🐉
+            </button>
+          </div>
+        </div>
+      </div>
     }
-  </div>
+
+    @for (row of movies.rows(); track row.id) {
+      <app-movie-row
+        [title]="row.title"
+        [subtitle]="row.subtitle"
+        [movies]="row.movies"
+        [ranked]="row.ranked ?? false"
+      />
+    }
+
+    <footer class="cinema-foot">
+      <span
+        >Rent from {{ formatUsd(movies.pricing.rent.sd) }} · Buy from
+        {{ formatUsd(movies.pricing.buy.sd) }}</span
+      >
+      <span>Tap a poster for details · 🐉 for Shenron</span>
+    </footer>
+  }
 </section>

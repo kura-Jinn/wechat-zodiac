@@ -1,32 +1,42 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { DragonFx } from '../../services/dragon-fx';
-import { Horoscope } from '../../services/horoscope';
-import { ChineseMovie, formatUsd, MOVIE_PRICING, Movies } from '../../services/movies';
+import { ChineseMovie, ELEMENT_SYMBOLS, formatUsd, Movies } from '../../services/movies';
+import { MovieCard } from '../movie-card/movie-card';
+import { MovieRow } from '../movie-row/movie-row';
 
 @Component({
-  imports: [],
   selector: 'app-movie-list',
+  imports: [MovieRow, MovieCard],
   styleUrl: './movie-list.css',
   templateUrl: './movie-list.html',
 })
 export class MovieList {
-  protected readonly moviesService = inject(Movies);
-  protected readonly horoscope = inject(Horoscope);
+  protected readonly movies = inject(Movies);
+  protected readonly formatUsd = formatUsd;
+  protected readonly elementSymbols = ELEMENT_SYMBOLS;
+
   private readonly dragonFx = inject(DragonFx);
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
 
-  protected readonly rentFrom = formatUsd(MOVIE_PRICING.rent.sd);
-  protected readonly buyFrom = formatUsd(MOVIE_PRICING.buy.sd);
+  protected onSearch(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.movies.setSearchQuery(input.value);
+  }
 
-  protected onMovieClick(movie: ChineseMovie, event: MouseEvent): void {
-    this.moviesService.selectMovie(movie.id);
+  protected clearSearch(): void {
+    this.movies.clearSearch();
+    this.searchInput()?.nativeElement.focus();
+  }
+
+  protected openFeatured(movie: ChineseMovie): void {
+    this.movies.openWatchOptions(movie.id);
+  }
+
+  protected toggleFeaturedList(movie: ChineseMovie): void {
+    this.movies.toggleMyList(movie.id);
+  }
+
+  protected summonFeatured(movie: ChineseMovie, event: MouseEvent): void {
     this.dragonFx.launchFromEvent(event, movie.titleEn, movie.titleZh);
-  }
-
-  protected onWatchOptions(movie: ChineseMovie): void {
-    this.moviesService.openWatchOptions(movie.id);
-  }
-
-  protected onToggleFilter(): void {
-    this.moviesService.toggleElementFilter();
   }
 }

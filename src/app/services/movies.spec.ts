@@ -36,6 +36,48 @@ describe('Movies', () => {
     expect(movies.price()).toBe(25.99);
   });
 
+  it('should search by title, year, genre and element', () => {
+    movies.setSearchQuery('wuxia');
+    expect(movies.hasSearch()).toBe(true);
+    expect(movies.searchResults().length).toBeGreaterThan(0);
+    expect(
+      movies
+        .searchResults()
+        .every((m) => m.genreEn.toLowerCase().includes('wuxia') || m.genreZh.includes('武侠')),
+    ).toBe(true);
+
+    movies.setSearchQuery('2019');
+    expect(movies.searchResults().some((m) => m.year === 2019)).toBe(true);
+
+    movies.setSearchQuery('火');
+    expect(movies.searchResults().some((m) => m.element === 'fire')).toBe(true);
+
+    movies.clearSearch();
+    expect(movies.hasSearch()).toBe(false);
+    expect(movies.searchResults()).toEqual([]);
+  });
+
+  it('should add and remove movies from My List', () => {
+    expect(movies.isInMyList('hero')).toBe(false);
+    movies.toggleMyList('hero');
+    expect(movies.isInMyList('hero')).toBe(true);
+    expect(movies.myListMovies().some((m) => m.id === 'hero')).toBe(true);
+
+    movies.toggleMyList('hero');
+    expect(movies.isInMyList('hero')).toBe(false);
+  });
+
+  it('should build streaming rows and continue watching from the library', () => {
+    expect(movies.rows().length).toBeGreaterThan(3);
+    expect(movies.rows().some((row) => row.id === 'top10' && row.ranked)).toBe(true);
+    expect(movies.rows().some((row) => row.id === 'continue')).toBe(false);
+
+    movies.openWatchOptions('hero');
+    movies.checkout();
+    expect(movies.continueWatching().some((m) => m.id === 'hero')).toBe(true);
+    expect(movies.rows().some((row) => row.id === 'continue')).toBe(true);
+  });
+
   it('should record a purchased movie and support the cinema pass', () => {
     movies.openWatchOptions('hero');
     movies.setTransaction('buy');

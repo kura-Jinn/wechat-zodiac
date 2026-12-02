@@ -29,6 +29,8 @@ fortune card.
 | Shareable social link                   | `Share` service → `?bday=YYYY-MM-DD&q=N`, X / WhatsApp / Telegram / native share             |
 | Movie service                           | `Movies` service → 10 Chinese films sorted by the user's element, filter, Shenron easter egg |
 | Subscription, rent & buy                | `MovieOffers` sheet → Cinema Pass, SD/HD rental ($9.99/$12.99) and purchase ($21.99/$25.99)  |
+| Netflix/Disney+-style browsing          | Hero billboard, horizontal rows, Top 10 ranking, continue watching, My List                  |
+| Search & lookup                         | Search by title (中文/EN), genre, year, tagline, element or poster symbol                    |
 | Static hosting                          | `.github/workflows/deploy.yml` for GitHub Pages                                              |
 
 ---
@@ -64,7 +66,9 @@ src/
     │   ├── zodiac-years/            # one animal per year + source links
     │   ├── quote-bubble/            # WeChat chat-style daily fortune
     │   ├── share-sheet/             # deep link + social actions + preview
-    │   ├── movie-list/              # Chinese cinema grid + rent/buy entry points
+    │   ├── movie-list/              # cinema shell: search, hero billboard, rows, footer
+    │   ├── movie-row/               # horizontal Netflix-style carousel with arrows
+    │   ├── movie-card/              # poster card, rank badge, My List + Shenron tools
     │   ├── movie-offers/            # subscription + rent/buy bottom sheet
     │   └── dragon-overlay/          # Shenron flight easter egg
     └── services/
@@ -134,14 +138,25 @@ The app follows one predictable loop for every feature:
 
 ### 6. Cinema store → subscription, rent, buy
 
-1. Each movie tile has a **Rent / Buy** button next to its price hint.
-2. `Movies.openWatchOptions(id)` opens the `MovieOffers` sheet and resets the choice to Rent + HD.
+1. Clicking a poster opens the `MovieOffers` sheet; the hero and card `▶` buttons do the same.
+2. `Movies.openWatchOptions(id)` resets the choice to Rent + HD.
 3. Rent/Buy and SD/HD are signals, so the price recomputes instantly (default rent + HD = $12.99).
-4. Checkout records a demo entitlement in `Movies.library()`, and the tile shows “已租 · Rented” or
-   “已购 · Owned”.
+4. Checkout records a demo entitlement in `Movies.library()`, and the poster shows `RENTED` or
+   `OWNED`.
 5. The Cinema Pass subscription unlocks “Watch with Cinema Pass” in the same sheet.
 
-### 7. Share → deep link
+### 7. Streaming-style browsing and search
+
+1. `Movies.rows()` builds Continue Watching, Top 10, “Because you're a …”, My List, Wuxia & Myth,
+   Fantasy Worlds, Award Winners and Timeless Classics.
+2. `MovieRow` renders each row as a horizontal, swipeable carousel with smooth arrow controls.
+3. `MovieCard` shows the poster, element pin, Top-10 rank outline, hover play state and quick
+   actions for **My List** and **Shenron**.
+4. The search box calls `Movies.setSearchQuery()`. `searchResults()` matches against Chinese and
+   English titles, genre, year, tagline, element and poster character.
+5. My List is persisted in `localStorage` under `wx-zodiac-my-list`.
+
+### 8. Share → deep link
 
 1. `Share.shareUrl` is a `computed()` over the birthday and quote signals:
    `https://host/?bday=1998-05-14&q=2`.

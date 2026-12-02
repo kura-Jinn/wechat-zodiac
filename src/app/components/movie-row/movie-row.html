@@ -1,0 +1,27 @@
+<section class="movie-row" [attr.aria-label]="title()">
+  <div class="row-head">
+    <div class="row-heading">
+      <h3 class="row-title">{{ title() }}</h3>
+      @if (subtitle()) {
+        <span class="row-sub">{{ subtitle() }}</span>
+      }
+    </div>
+
+    <div class="row-arrows">
+      <button type="button" class="row-arrow" (click)="scroll(-1)" aria-label="Scroll movies left">
+        ‹
+      </button>
+      <button type="button" class="row-arrow" (click)="scroll(1)" aria-label="Scroll movies right">
+        ›
+      </button>
+    </div>
+  </div>
+
+  <div class="row-track" #scroller>
+    @for (movie of movies(); track movie.id) {
+      <div class="row-item">
+        <app-movie-card [movie]="movie" [rank]="ranked() ? $index + 1 : null" />
+      </div>
+    }
+  </div>
+</section>

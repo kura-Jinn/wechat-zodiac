@@ -1,0 +1,73 @@
+@let item = movie();
+@let owned = entitlement();
+
+<article
+  class="poster-card"
+  [class.ranked]="rank() !== null"
+  [class.tone-wood]="item.element === 'wood'"
+  [class.tone-fire]="item.element === 'fire'"
+  [class.tone-earth]="item.element === 'earth'"
+  [class.tone-metal]="item.element === 'metal'"
+  [class.tone-water]="item.element === 'water'"
+>
+  @if (rank(); as rankNumber) {
+    <span class="rank-number" aria-hidden="true">{{ rankNumber }}</span>
+  }
+
+  <div class="poster-art">
+    @if (item.posterUrl) {
+      <img [src]="item.posterUrl" [alt]="item.titleEn + ' poster'" loading="lazy" />
+    } @else {
+      <span class="poster-char" aria-hidden="true">{{ item.posterChar }}</span>
+    }
+
+    <span class="element-pin" [attr.aria-label]="item.element + ' element'">
+      {{ elementSymbols[item.element] }}
+    </span>
+
+    @if (owned) {
+      <span class="entitlement">{{ owned === 'owned' ? 'OWNED' : 'RENTED' }}</span>
+    }
+
+    <span class="poster-shade" aria-hidden="true"></span>
+
+    <span class="poster-hover" aria-hidden="true">
+      <span class="play-circle">▶</span>
+      <span class="hover-meta">{{ item.year }} · ★ {{ item.rating }}</span>
+    </span>
+
+    <div class="card-tools">
+      <button
+        type="button"
+        class="tool-btn"
+        (click)="toggleList($event)"
+        [attr.aria-label]="inList() ? 'Remove from My List' : 'Add to My List'"
+        [title]="inList() ? 'Remove from My List' : 'Add to My List'"
+      >
+        {{ inList() ? '✓' : '＋' }}
+      </button>
+      <button
+        type="button"
+        class="tool-btn"
+        (click)="summon($event)"
+        aria-label="Summon Shenron"
+        title="Summon Shenron"
+      >
+        🐉
+      </button>
+    </div>
+  </div>
+
+  <div class="card-copy">
+    <strong class="card-zh">{{ item.titleZh }}</strong>
+    <span class="card-en">{{ item.titleEn }}</span>
+    <span class="card-meta">{{ item.genreEn }} · {{ item.year }}</span>
+  </div>
+
+  <button
+    type="button"
+    class="card-hit"
+    (click)="open()"
+    [attr.aria-label]="'Open ' + item.titleEn + ' rent and buy options'"
+  ></button>
+</article>
