@@ -4,7 +4,9 @@
   <div class="movie-header">
     <div>
       <h2 id="movies-heading" class="movie-title">吉运电影 · Zodiac Cinema</h2>
-      <span class="movie-sub">点击电影召唤神龙 · Click a movie to summon Shenron</span>
+      <span class="movie-sub"
+        >点击电影召唤神龙 · Click for Shenron · Rent {{ rentFrom }}+ / Buy {{ buyFrom }}+</span
+      >
     </div>
 
     <button
@@ -26,41 +28,54 @@
       @let isMatch = movie.element === userElement.key;
       @let isSelected = moviesService.selectedMovieId() === movie.id;
 
-      <button
-        type="button"
-        class="movie-tile"
-        [class.matched]="isMatch"
-        [class.selected]="isSelected"
-        (click)="onMovieClick(movie, $event)"
-      >
-        <div class="poster-frame">
-          @if (movie.posterUrl) {
-            <img
-              [src]="movie.posterUrl"
-              [alt]="movie.titleEn + ' movie poster'"
-              class="poster-img"
-              loading="lazy"
-            />
-          } @else {
-            <span class="poster-char">{{ movie.posterChar }}</span>
-          }
-          <span class="poster-rating">★ {{ movie.rating }}</span>
-        </div>
-
-        <div class="movie-meta">
-          <div class="movie-name-row">
-            <strong class="movie-zh">{{ movie.titleZh }}</strong>
-            @if (isMatch) {
-              <span class="match-tag">{{ userElement.zh }}行契合</span>
+      <article class="movie-tile" [class.matched]="isMatch" [class.selected]="isSelected">
+        <button
+          type="button"
+          class="movie-main"
+          (click)="onMovieClick(movie, $event)"
+          [attr.aria-label]="'Summon Shenron for ' + movie.titleEn"
+        >
+          <div class="poster-frame">
+            @if (movie.posterUrl) {
+              <img
+                [src]="movie.posterUrl"
+                [alt]="movie.titleEn + ' movie poster'"
+                class="poster-img"
+                loading="lazy"
+              />
+            } @else {
+              <span class="poster-char">{{ movie.posterChar }}</span>
             }
+            <span class="poster-rating">★ {{ movie.rating }}</span>
           </div>
-          <span class="movie-en">{{ movie.titleEn }} ({{ movie.year }})</span>
-          <span class="movie-genre">{{ movie.genreZh }} · {{ movie.genreEn }}</span>
-          <p class="movie-tagline">{{ movie.taglineZh }} · {{ movie.taglineEn }}</p>
-        </div>
 
-        <span class="dragon-cue" aria-hidden="true">🐉</span>
-      </button>
+          <div class="movie-meta">
+            <div class="movie-name-row">
+              <strong class="movie-zh">{{ movie.titleZh }}</strong>
+              @if (isMatch) {
+                <span class="match-tag">{{ userElement.zh }}行契合</span>
+              }
+              @if (moviesService.library()[movie.id]; as entitlement) {
+                <span class="owned-tag">
+                  {{ entitlement === 'owned' ? '已购 · Owned' : '已租 · Rented' }}
+                </span>
+              }
+            </div>
+            <span class="movie-en">{{ movie.titleEn }} ({{ movie.year }})</span>
+            <span class="movie-genre">{{ movie.genreZh }} · {{ movie.genreEn }}</span>
+            <p class="movie-tagline">{{ movie.taglineZh }} · {{ movie.taglineEn }}</p>
+          </div>
+
+          <span class="dragon-cue" aria-hidden="true">🐉</span>
+        </button>
+
+        <div class="movie-actions">
+          <span class="price-from">Rent {{ rentFrom }} · Buy {{ buyFrom }}</span>
+          <button type="button" class="watch-btn" (click)="onWatchOptions(movie)">
+            🎟️ Rent / Buy
+          </button>
+        </div>
+      </article>
     }
   </div>
 </section>

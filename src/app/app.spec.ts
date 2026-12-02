@@ -17,10 +17,10 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render Chinese WeChat Zodiac title', async () => {
+  it('should render the English WeChat Zodiac title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('微信运势');
+    expect(compiled.querySelector('h1')?.textContent).toContain('WeChat Zodiac');
   });
 });

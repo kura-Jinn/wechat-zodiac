@@ -1,4 +1,4 @@
-# 微信运势 · WeChat Chinese Zodiac
+# WeChat Zodiac · Chinese Horoscope
 
 A responsive, WeChat-inspired Chinese zodiac app built with **Angular 22**, **standalone
 components**, **signals** and **services**. It combines a live clock, real weather, a Chinese
@@ -25,8 +25,10 @@ fortune card.
 | Main weather condition                  | `Weather` service → Open-Meteo current weather, city picker, geolocation                     |
 | Random horoscope quote                  | `Horoscope` service → `QuoteBubble` (draw again, luck + focus badges)                        |
 | Zodiac animal + element + force         | `Horoscope` computes from the birthday                                                       |
+| Animal for every year                   | `ZodiacYears` → `Horoscope.zodiacYears()` (12-year chart, online-verified data)              |
 | Shareable social link                   | `Share` service → `?bday=YYYY-MM-DD&q=N`, X / WhatsApp / Telegram / native share             |
 | Movie service                           | `Movies` service → 10 Chinese films sorted by the user's element, filter, Shenron easter egg |
+| Subscription, rent & buy                | `MovieOffers` sheet → Cinema Pass, SD/HD rental ($9.99/$12.99) and purchase ($21.99/$25.99)  |
 | Static hosting                          | `.github/workflows/deploy.yml` for GitHub Pages                                              |
 
 ---
@@ -59,9 +61,11 @@ src/
     ├── components/
     │   ├── header-bar/              # WeChat nav, live clock, weather, theme switch
     │   ├── birthday-card/           # birthday input, zodiac, element, force, traits
+    │   ├── zodiac-years/            # one animal per year + source links
     │   ├── quote-bubble/            # WeChat chat-style daily fortune
     │   ├── share-sheet/             # deep link + social actions + preview
-    │   ├── movie-list/              # Chinese cinema grid
+    │   ├── movie-list/              # Chinese cinema grid + rent/buy entry points
+    │   ├── movie-offers/            # subscription + rent/buy bottom sheet
     │   └── dragon-overlay/          # Shenron flight easter egg
     └── services/
         ├── clock.ts                 # interval → signal<Date> → computed time/date/时辰
@@ -98,13 +102,23 @@ The app follows one predictable loop for every feature:
    - Yin/Yang force from year parity.
 4. Every template reading `horoscope.profile()` re-renders automatically. No manual subscriptions.
 
-### 2. Quote → WeChat chat bubble
+### 2. Year chart → animal per year
+
+1. `Horoscope.zodiacYears()` builds a full 12-year cycle anchored to the current lunar year.
+2. Each entry carries the animal character, English name, Wu Xing element and Yin/Yang force.
+3. `ZodiacYears` renders one button per year; the current year gets a gold “今 · Now” badge.
+4. Clicking a year calls `horoscope.setBirthday('YYYY-07-01')`, so the whole card updates for that
+   animal. Year/animal pairs are checked against
+   [timeanddate.com](https://www.timeanddate.com/calendar/chinese-zodiac-signs.html) and
+   [zodiacrune.com](https://zodiacrune.com/zodiac/years/).
+
+### 3. Quote → WeChat chat bubble
 
 1. `QuoteBubble` reads `horoscope.currentQuote()`.
 2. “再抽一签” calls `horoscope.drawRandomQuote()`.
 3. `_quoteIndex` changes → `currentQuote` recomputes → the chat bubble and the share link update.
 
-### 3. Weather → header strip
+### 4. Weather → header strip
 
 1. `HeaderBar.ngOnInit()` loads the default city.
 2. `Weather.loadCity()` calls Open-Meteo through `HttpClient` and writes temperature/condition
@@ -112,13 +126,22 @@ The app follows one predictable loop for every feature:
 3. The template reads `weather.loading()`, `weather.temperature()`, `weather.icon()`, etc.
 4. City dropdown and geolocation button call back into the service.
 
-### 4. Movie → Shenron
+### 5. Movie → Shenron
 
 1. `MovieList` reads `movies.movies()`, already sorted so the user's element comes first.
 2. Clicking a tile calls `movies.selectMovie(id)` **and** `dragonFx.launchFromEvent(event, …)`.
 3. The overlay component renders `dragonFx.flights()` with CSS custom properties for the flight path.
 
-### 5. Share → deep link
+### 6. Cinema store → subscription, rent, buy
+
+1. Each movie tile has a **Rent / Buy** button next to its price hint.
+2. `Movies.openWatchOptions(id)` opens the `MovieOffers` sheet and resets the choice to Rent + HD.
+3. Rent/Buy and SD/HD are signals, so the price recomputes instantly (default rent + HD = $12.99).
+4. Checkout records a demo entitlement in `Movies.library()`, and the tile shows “已租 · Rented” or
+   “已购 · Owned”.
+5. The Cinema Pass subscription unlocks “Watch with Cinema Pass” in the same sheet.
+
+### 7. Share → deep link
 
 1. `Share.shareUrl` is a `computed()` over the birthday and quote signals:
    `https://host/?bday=1998-05-14&q=2`.
@@ -176,7 +199,34 @@ agent refinement” workflow:
 This is the popular year-based system. A full BaZi reading also uses month, day and hour pillars;
 the UI keeps the year pillar so it stays fast and understandable.
 
+### Animal per year (online-verified chart)
+
+`Horoscope.zodiacYears()` returns a complete 12-year cycle anchored to the current lunar year. Each
+row contains the year, animal character and name, element, and Yin/Yang force. The current year is
+marked with a gold “今 · Now” badge. Clicking any row loads that year into the main birthday card.
+
+The year → animal pairs were checked against
+[timeanddate.com](https://www.timeanddate.com/calendar/chinese-zodiac-signs.html) and
+[zodiacrune.com](https://zodiacrune.com/zodiac/years/) (2020 = Rat, 2021 = Ox, …, 2026 = Horse,
+2027 = Goat). Element/force values follow the standard 60-year stem/branch cycle. The chart is
+embedded rather than fetched at runtime, so it works offline and cannot be rate-limited.
+
 ---
+
+## Movie pricing
+
+The prices live in `MOVIE_PRICING` and `CINEMA_PASS` in `src/app/services/movies.ts`:
+
+| Option | SD     | HD     |
+| ------ | ------ | ------ |
+| Rent   | $9.99  | $12.99 |
+| Buy    | $21.99 | $25.99 |
+
+- **Cinema Pass subscription:** `$14.99 / month` for unlimited HD streaming (one constant — change
+  `CINEMA_PASS.monthly` to reprice it).
+- Checkout is a **demo**: it records the selected entitlement in memory and never charges a card.
+- The default sheet selection is **Rent · HD = $12.99**; switching to Buy and/or SD updates the
+  total immediately through signals.
 
 ## Share link format
 

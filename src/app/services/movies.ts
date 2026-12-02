@@ -16,6 +16,32 @@ export interface ChineseMovie {
   taglineEn: string;
 }
 
+export type MovieQuality = 'sd' | 'hd';
+export type MovieTransaction = 'rent' | 'buy';
+export type MovieEntitlement = 'rented' | 'owned';
+
+export interface MoviePriceSet {
+  sd: number;
+  hd: number;
+}
+
+/** Rent / buy prices requested for the cinema store. */
+export const MOVIE_PRICING: Record<MovieTransaction, MoviePriceSet> = {
+  rent: { sd: 9.99, hd: 12.99 },
+  buy: { sd: 21.99, hd: 25.99 },
+};
+
+/** All-access subscription. Change this one number to reprice the pass. */
+export const CINEMA_PASS = {
+  monthly: 14.99,
+  label: 'Cinema Pass',
+  quality: 'HD' as const,
+};
+
+export function formatUsd(amount: number): string {
+  return `$${amount.toFixed(2)}`;
+}
+
 const CHINESE_MOVIES: ChineseMovie[] = [
   {
     id: 'crouching-tiger',
@@ -165,8 +191,26 @@ export class Movies {
   private readonly _selectedMovieId = signal<string | null>(null);
   private readonly _filterByElement = signal<boolean>(false);
 
+  // Store / watch-options state
+  private readonly _watchMovieId = signal<string | null>(null);
+  private readonly _transaction = signal<MovieTransaction>('rent');
+  private readonly _quality = signal<MovieQuality>('hd');
+  private readonly _subscribed = signal<boolean>(false);
+  private readonly _library = signal<Record<string, MovieEntitlement>>({});
+  private readonly _orderMessage = signal<string | null>(null);
+
   readonly selectedMovieId = this._selectedMovieId.asReadonly();
   readonly filterByElement = this._filterByElement.asReadonly();
+
+  readonly watchMovieId = this._watchMovieId.asReadonly();
+  readonly transaction = this._transaction.asReadonly();
+  readonly quality = this._quality.asReadonly();
+  readonly subscribed = this._subscribed.asReadonly();
+  readonly library = this._library.asReadonly();
+  readonly orderMessage = this._orderMessage.asReadonly();
+
+  readonly pricing = MOVIE_PRICING;
+  readonly pass = CINEMA_PASS;
 
   // Sorts movies so those matching the user's Wu Xing element appear first
   readonly movies = computed<ChineseMovie[]>(() => {
@@ -187,11 +231,79 @@ export class Movies {
     return CHINESE_MOVIES.find((m) => m.id === id) ?? null;
   });
 
+  readonly watchMovie = computed<ChineseMovie | null>(() => {
+    const id = this._watchMovieId();
+    return CHINESE_MOVIES.find((m) => m.id === id) ?? null;
+  });
+
+  /** Price of the currently selected rent/buy option. */
+  readonly price = computed(() => MOVIE_PRICING[this._transaction()][this._quality()]);
+
+  readonly qualityLabel = computed(() => (this._quality() === 'hd' ? 'HD' : 'SD'));
+
   selectMovie(id: string): void {
     this._selectedMovieId.set(id);
   }
 
   toggleElementFilter(): void {
     this._filterByElement.update((v) => !v);
+  }
+
+  openWatchOptions(movieId: string): void {
+    this._watchMovieId.set(movieId);
+    this._selectedMovieId.set(movieId);
+    this._transaction.set('rent');
+    this._quality.set('hd');
+    this._orderMessage.set(null);
+  }
+
+  closeWatchOptions(): void {
+    this._watchMovieId.set(null);
+    this._orderMessage.set(null);
+  }
+
+  setTransaction(transaction: MovieTransaction): void {
+    this._transaction.set(transaction);
+    this._orderMessage.set(null);
+  }
+
+  setQuality(quality: MovieQuality): void {
+    this._quality.set(quality);
+    this._orderMessage.set(null);
+  }
+
+  priceFor(quality: MovieQuality): number {
+    return MOVIE_PRICING[this._transaction()][quality];
+  }
+
+  /** Demo subscription — no payment is processed. */
+  subscribe(): void {
+    this._subscribed.set(true);
+    this._orderMessage.set(
+      `${CINEMA_PASS.label} active · ${formatUsd(CINEMA_PASS.monthly)}/mo demo`,
+    );
+  }
+
+  /** Demo checkout — records the rent/buy entitlement in memory. */
+  checkout(): void {
+    const movie = this.watchMovie();
+    if (!movie) return;
+
+    if (this._subscribed()) {
+      this._orderMessage.set(`Now playing ${movie.titleEn} with ${CINEMA_PASS.label}`);
+      return;
+    }
+
+    const transaction = this._transaction();
+    const quality = this._quality();
+    const amount = this.price();
+
+    this._library.update((library) => ({
+      ...library,
+      [movie.id]: transaction === 'buy' ? 'owned' : 'rented',
+    }));
+    this._orderMessage.set(
+      `${transaction === 'rent' ? 'Rented' : 'Purchased'} ${movie.titleEn} · ${quality.toUpperCase()} · ${formatUsd(amount)} (demo)`,
+    );
   }
 }

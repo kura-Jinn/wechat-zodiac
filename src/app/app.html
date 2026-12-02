@@ -1,6 +1,9 @@
 <!-- Full-screen Chinese Dragon Flight Animation Layer -->
 <app-dragon-overlay />
 
+<!-- Rent / buy / subscription bottom sheet -->
+<app-movie-offers />
+
 <div class="wx-shell">
   <app-header-bar />
 
@@ -15,6 +18,7 @@
   <main class="wx-main" [attr.data-tab]="activeTab()">
     <div class="col-primary">
       <app-birthday-card class="panel-zodiac" />
+      <app-zodiac-years class="panel-years" />
     </div>
 
     <div class="col-secondary">
@@ -28,8 +32,8 @@
   </main>
 
   <footer class="wx-footer">
-    <span>微信运势 · WeChat Chinese Zodiac</span>
-    <span>Liquid Glass #67468B · Angular Signals + Services</span>
+    <span>WeChat Zodiac · Chinese Horoscope</span>
+    <span>生肖 · 五行 · 阴阳 · Angular Signals + Services</span>
   </footer>
 
   <!-- Floating iPhone Liquid Glass Navigation Dock -->

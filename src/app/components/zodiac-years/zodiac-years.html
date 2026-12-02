@@ -1,0 +1,56 @@
+@let profile = horoscope.profile();
+
+<section class="wx-card years-card" aria-labelledby="years-heading">
+  <div class="years-header">
+    <div>
+      <h2 id="years-heading" class="years-title">Animal by Year · 生肖年表</h2>
+      <span class="years-sub">One animal per lunar year · tap a year to load its reading</span>
+    </div>
+    <a
+      class="years-source"
+      [href]="timeAndDateUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open the source chart on timeanddate.com"
+    >
+      Source ↗
+    </a>
+  </div>
+
+  <div class="years-grid">
+    @for (item of horoscope.zodiacYears(); track item.year) {
+      <button
+        type="button"
+        class="year-chip"
+        [class.current]="item.isCurrent"
+        [class.selected]="profile.lunarYear === item.year"
+        [attr.aria-pressed]="profile.lunarYear === item.year"
+        [attr.aria-label]="item.year + ': ' + item.titleEn"
+        (click)="onSelectYear(item.year)"
+      >
+        <span class="year-top">
+          <span class="year-number">{{ item.year }}</span>
+          @if (item.isCurrent) {
+            <span class="year-now">今 · Now</span>
+          }
+        </span>
+
+        <span class="year-char" [style.color]="item.element.color" aria-hidden="true">
+          {{ item.animal.zh }}
+        </span>
+        <span class="year-animal">{{ item.animal.en }}</span>
+        <span class="year-element" [style.color]="item.element.color">
+          {{ item.element.zh }} · {{ item.element.en }}
+        </span>
+        <span class="year-force">{{ item.force.zh }} · {{ item.force.en }}</span>
+      </button>
+    }
+  </div>
+
+  <p class="years-note">
+    Lunar New Year boundary applies · year data from
+    <a [href]="timeAndDateUrl" target="_blank" rel="noopener noreferrer">timeanddate.com</a>
+    and
+    <a [href]="zodiacRuneUrl" target="_blank" rel="noopener noreferrer">zodiacrune.com</a>.
+  </p>
+</section>

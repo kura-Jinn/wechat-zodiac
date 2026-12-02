@@ -3,14 +3,25 @@ import { BirthdayCard } from './components/birthday-card/birthday-card';
 import { DragonOverlay } from './components/dragon-overlay/dragon-overlay';
 import { HeaderBar } from './components/header-bar/header-bar';
 import { MovieList } from './components/movie-list/movie-list';
+import { MovieOffers } from './components/movie-offers/movie-offers';
 import { QuoteBubble } from './components/quote-bubble/quote-bubble';
 import { ShareSheet } from './components/share-sheet/share-sheet';
+import { ZodiacYears } from './components/zodiac-years/zodiac-years';
 import { Share } from './services/share';
 
 type AppTab = 'all' | 'zodiac' | 'movies' | 'quote' | 'share';
 
 @Component({
-  imports: [HeaderBar, BirthdayCard, QuoteBubble, ShareSheet, MovieList, DragonOverlay],
+  imports: [
+    HeaderBar,
+    BirthdayCard,
+    ZodiacYears,
+    QuoteBubble,
+    ShareSheet,
+    MovieList,
+    MovieOffers,
+    DragonOverlay,
+  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

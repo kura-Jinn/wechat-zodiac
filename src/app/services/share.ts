@@ -33,7 +33,7 @@ export class Share {
   readonly shareCaption = computed(() => {
     const p = this.horoscope.profile();
     const quote = this.horoscope.currentQuote();
-    return `【微信运势 · ${p.titleZh} ${p.animal.emoji}】${p.titleEn} | ${quote.luckZh} (${quote.luckEn}): "${quote.zh}" — ${quote.en}`;
+    return `【${p.titleZh} ${p.animal.emoji} · WeChat Zodiac】${p.titleEn} | ${quote.luckZh} (${quote.luckEn}): "${quote.zh}" — ${quote.en}`;
   });
 
   readonly socialLinks = computed<SocialLinks>(() => {
@@ -78,7 +78,7 @@ export class Share {
     if (typeof navigator !== 'undefined' && 'share' in navigator) {
       try {
         await navigator.share({
-          title: '微信运势 · WeChat Chinese Zodiac',
+          title: 'WeChat Zodiac · Chinese Horoscope',
           text: this.shareCaption(),
           url: this.shareUrl(),
         });

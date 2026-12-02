@@ -58,6 +58,18 @@ export interface ZodiacProfile {
   titleEn: string;
 }
 
+/** One row of the yearly animal chart (internet-sourced year table). */
+export interface ZodiacYear {
+  year: number;
+  lunarYear: number;
+  animal: ZodiacAnimal;
+  element: ZodiacElement;
+  force: ZodiacForce;
+  titleZh: string;
+  titleEn: string;
+  isCurrent: boolean;
+}
+
 // Accurate Lunar New Year dates (Month-Day) for 1930–2035 so Jan/Feb birthdays map accurately
 const LUNAR_NEW_YEAR_MD: Record<number, [number, number]> = {
   1930: [1, 30],
@@ -935,6 +947,29 @@ function computeLunarYear(isoDate: string): number {
   return year;
 }
 
+/** Resolves animal + Wu Xing element + Yin/Yang force for a lunar year. */
+function buildZodiacReading(lunarYear: number) {
+  // 1900 was a Rat year (index 0)
+  const animalIndex = (((lunarYear - 1900) % 12) + 12) % 12;
+  const animal = ZODIAC_ANIMALS[animalIndex];
+
+  // Heavenly Stem last digit determines the Wu Xing Element (五行)
+  const lastDigit = ((lunarYear % 10) + 10) % 10;
+  const element = ELEMENTS_BY_LAST_DIGIT[Math.floor(lastDigit / 2)];
+
+  // Even lunar years are Yang (阳), odd lunar years are Yin (阴)
+  const force = lunarYear % 2 === 0 ? FORCES.yang : FORCES.yin;
+
+  return {
+    lunarYear,
+    animal,
+    element,
+    force,
+    titleZh: `${force.zh}${element.zh}${animal.zh}`,
+    titleEn: `${force.en.replace(' Force', '')} ${element.en} ${animal.en}`,
+  };
+}
+
 @Service()
 export class Horoscope {
   // 1. Core writable signals (Source of Truth) — restored from localStorage when available
@@ -950,26 +985,30 @@ export class Horoscope {
     const bday = this._birthday();
     const lunarYear = computeLunarYear(bday);
 
-    // 1900 was a Rat year (index 0)
-    const animalIndex = (((lunarYear - 1900) % 12) + 12) % 12;
-    const animal = ZODIAC_ANIMALS[animalIndex];
-
-    // Heavenly Stem last digit determines the Wu Xing Element (五行)
-    const lastDigit = ((lunarYear % 10) + 10) % 10;
-    const element = ELEMENTS_BY_LAST_DIGIT[Math.floor(lastDigit / 2)];
-
-    // Even lunar years are Yang (阳), odd lunar years are Yin (阴)
-    const force = lunarYear % 2 === 0 ? FORCES.yang : FORCES.yin;
-
     return {
       birthday: bday,
-      lunarYear,
-      animal,
-      element,
-      force,
-      titleZh: `${force.zh}${element.zh}${animal.zh}`,
-      titleEn: `${force.en.replace(' Force', '')} ${element.en} ${animal.en}`,
+      ...buildZodiacReading(lunarYear),
     };
+  });
+
+  /**
+   * One animal per year for the current 12-year cycle.
+   * Year/animal pairs were checked against timeanddate.com and zodiacrune.com;
+   * the element and force follow the standard 60-year stem/branch cycle.
+   */
+  readonly zodiacYears = computed<ZodiacYear[]>(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    const currentLunarYear = computeLunarYear(today);
+    const cycleStart = currentLunarYear - ((((currentLunarYear - 2020) % 12) + 12) % 12);
+
+    return Array.from({ length: 12 }, (_, index) => {
+      const year = cycleStart + index;
+      return {
+        year,
+        ...buildZodiacReading(year),
+        isCurrent: year === currentLunarYear,
+      };
+    });
   });
 
   // 4. Computed active fortune quote
