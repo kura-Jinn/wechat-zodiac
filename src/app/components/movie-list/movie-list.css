@@ -48,7 +48,7 @@
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
   padding: 14px 16px 16px;
 }
 
@@ -62,10 +62,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   text-align: left;
-  padding: 11px 12px;
-  border-radius: 16px;
+  padding: 10px 12px;
+  border-radius: 18px;
   border: 1px solid var(--glass-border);
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(16px);
@@ -91,32 +91,52 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 0 2px rgba(200, 164, 246, 0.32);
 }
 
-.poster-badge {
-  width: 52px;
-  height: 62px;
+.poster-frame {
+  position: relative;
+  width: 64px;
+  height: 92px;
   border-radius: 12px;
+  overflow: hidden;
   background: linear-gradient(145deg, var(--brand-light), var(--brand), var(--brand-dark));
   color: #fff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.38), 0 6px 16px rgba(103, 70, 139, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.movie-tile:hover .poster-img {
+  transform: scale(1.06);
 }
 
 .poster-char {
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
 }
 
 .poster-rating {
-  font-size: 0.64rem;
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  font-size: 0.6rem;
   color: #ffe39b;
-  font-weight: 600;
+  font-weight: 700;
+  background: rgba(14, 9, 24, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 227, 155, 0.32);
+  padding: 1px 5px;
+  border-radius: 999px;
 }
 
 .movie-meta {
@@ -136,7 +156,7 @@
 
 .movie-zh {
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   color: var(--wx-text);
 }
 
@@ -151,7 +171,7 @@
 }
 
 .movie-en {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--wx-text-secondary);
   white-space: nowrap;

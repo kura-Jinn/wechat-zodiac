@@ -33,8 +33,17 @@
         [class.selected]="isSelected"
         (click)="onMovieClick(movie, $event)"
       >
-        <div class="poster-badge">
-          <span class="poster-char">{{ movie.posterChar }}</span>
+        <div class="poster-frame">
+          @if (movie.posterUrl) {
+            <img
+              [src]="movie.posterUrl"
+              [alt]="movie.titleEn + ' movie poster'"
+              class="poster-img"
+              loading="lazy"
+            />
+          } @else {
+            <span class="poster-char">{{ movie.posterChar }}</span>
+          }
           <span class="poster-rating">★ {{ movie.rating }}</span>
         </div>
 
