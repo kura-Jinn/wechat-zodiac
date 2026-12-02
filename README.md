@@ -5,6 +5,9 @@ components**, **signals** and **services**. It combines a live clock, real weath
 horoscope quote, Wu Xing (five elements), Yin/Yang force, Chinese cinema, and a shareable social
 fortune card.
 
+**Live demo:** <https://kura-jinn.github.io/wechat-zodiac/>  
+**Repository:** <https://github.com/kura-Jinn/wechat-zodiac>
+
 > 本命生肖 · 五行 · 阴阳 · 每日签文 · 吉运电影
 
 ---
