@@ -247,6 +247,9 @@ any plain file host.
 
 ## Deployment (GitHub Pages)
 
+> **Manual deploy only.** This workflow no longer runs on every push. Ask before triggering a
+> deployment, then run **Actions → Deploy Angular App to GitHub Pages → Run workflow**.
+
 The workflow in `.github/workflows/deploy.yml`:
 
 1. installs dependencies with `npm ci`,
@@ -260,12 +263,12 @@ The workflow in `.github/workflows/deploy.yml`:
 # from this folder, after creating an empty repo on github.com
 git remote add origin git@github.com:<your-user>/<your-repo>.git
 git add .
-git commit -m "Build WeChat Chinese Zodiac Angular app"
+git commit -m "Build WeChat Zodiac app"
 git push -u origin main
 ```
 
-Then open **Settings → Pages → Build and deployment** and choose **GitHub Actions**. The next push
-to `main` (or a manual “Run workflow”) publishes the site at:
+Then open **Settings → Pages → Build and deployment** and choose **GitHub Actions**. Trigger the
+workflow manually from the **Actions** tab (after asking) to publish the site at:
 
 ```text
 https://<your-user>.github.io/<your-repo>/
