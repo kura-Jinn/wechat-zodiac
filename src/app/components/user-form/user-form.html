@@ -1,0 +1,121 @@
+<div class="nf-profile-grid">
+  <!-- Left: Who's Watching / Your Details Form -->
+  <div>
+    <p class="wx-section-label">Who's Watching? · Your Details 您的资料</p>
+    <section class="wx-card" aria-label="User details form">
+      <form class="form-body" novalidate (submit)="onSubmit($event)">
+        <div class="fields-row">
+          <div class="field-group">
+            <label for="wx-name" class="field-label">Name · 姓名</label>
+            <input
+              id="wx-name"
+              type="text"
+              class="glass-input"
+              placeholder="Enter your name"
+              [value]="nameInput()"
+              (input)="onNameInput($event)"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="wx-birthdate" class="field-label">Birth date · 出生日期</label>
+            <input
+              id="wx-birthdate"
+              type="date"
+              class="glass-input"
+              [class.invalid]="submitted() && !birthDateInput()"
+              min="1930-01-01"
+              max="2035-12-31"
+              [value]="birthDateInput()"
+              (input)="onBirthDateInput($event)"
+              required
+            />
+            @if (submitted() && !birthDateInput()) {
+              <small class="field-error">Please enter your birth date.</small>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="wx-location" class="field-label">Location · 城市</label>
+            <div class="loc-row">
+              <input
+                id="wx-location"
+                type="text"
+                class="glass-input"
+                [class.invalid]="submitted() && !locationInput().trim()"
+                placeholder="e.g. Brussels, Beijing"
+                [value]="locationInput()"
+                (input)="onLocationInput($event)"
+                required
+              />
+              <button
+                type="button"
+                class="gps-btn"
+                (click)="onUseGps()"
+                title="Use current GPS location (定位)"
+                aria-label="Use current GPS location"
+              >
+                📍
+              </button>
+            </div>
+            @if (submitted() && !locationInput().trim()) {
+              <small class="field-error">Please enter a location.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="calc-btn">
+            Update Profile &amp; Weather · 计算运势
+          </button>
+
+          <div class="preset-row">
+            <span class="preset-label">Quick Profiles:</span>
+            @for (p of presets; track p.birthDate) {
+              <button type="button" class="preset-chip" (click)="applyPreset(p)">
+                {{ p.labelZh }}
+              </button>
+            }
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Right: Live Weather Card -->
+  <div>
+    <p class="wx-section-label">Live Weather · 今日天气</p>
+
+    @if (weather.loading()) {
+      <div class="wx-card weather-status">
+        <span class="wx-spinner" aria-hidden="true"></span>
+        <span>Loading weather...</span>
+      </div>
+    } @else if (weather.error(); as err) {
+      <div class="wx-alert" role="alert">{{ err }}</div>
+    } @else if (weather.weather(); as w) {
+      <section class="wx-card weather-card" aria-label="Current weather">
+        <div class="weather-details">
+          <span class="weather-kicker">LIVE FORECAST</span>
+          <h3 class="weather-city">{{ w.city }}</h3>
+          @if (w.region || w.timezone) {
+            <small class="weather-sub">
+              {{ w.region }}@if (w.region && w.timezone) { · }{{ w.timezone }}
+            </small>
+          }
+          <div class="weather-temp-row">
+            <span class="weather-temp">{{ w.temperature }} °C</span>
+            <span class="weather-badge">{{ w.conditionZh }} · {{ w.conditionEn }}</span>
+          </div>
+          <small class="weather-meta">
+            Humidity: {{ w.humidity }}% · Wind: {{ w.windSpeed }} km/h
+          </small>
+        </div>
+
+        <div class="weather-visual" aria-hidden="true">
+          <span class="weather-emoji">{{ w.icon }}</span>
+        </div>
+      </section>
+    }
+  </div>
+</div>

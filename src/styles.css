@@ -1,83 +1,72 @@
 /* =========================================================
-   iPhone Liquid Glass × WeChat (微信)
-   Themes: Main Violet (#67468B) & Dark Midnight (#2D253D)
+   Netflix-Style Design System — Dark (Default) & Light Themes
    ========================================================= */
 :root {
   color-scheme: dark;
 
-  --brand: #67468b;
-  --brand-light: #8f69bb;
-  --brand-dark: #42295d;
-  --brand-glow: #d7bdfc;
-  --brand-soft: rgba(103, 70, 139, 0.36);
+  --nf-red: #e50914;
+  --nf-red-hover: #f40612;
+  --nf-match: #46d369;
+  --animal-accent: #e50914;
+  --animal-soft: rgba(229, 9, 20, 0.18);
 
-  /* Mapped WeChat semantic tokens */
-  --wx-green: #67468b;
-  --wx-green-hover: #7d57a8;
-  --wx-green-soft: rgba(103, 70, 139, 0.36);
-  --wx-bubble-self: linear-gradient(135deg, rgba(103, 70, 139, 0.94), rgba(143, 105, 187, 0.86));
+  /* Iconic Netflix Cinema Dark Palette */
+  --wx-bg: #141414;
+  --wx-surface: #1f1f1f;
+  --wx-surface-subtle: #181818;
+  --wx-surface-active: #2a2a2a;
+  --wx-input-bg: #262626;
+  --wx-nav-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(20, 20, 20, 0.72) 100%);
+  --wx-tabbar-bg: rgba(18, 18, 18, 0.96);
 
-  /* Main #67468B Liquid Glass tokens (default 'violet' mode) */
-  --screen-bg-color: #67468b;
-  --screen-bg-image:
-    radial-gradient(circle at 12% 10%, rgba(168, 128, 214, 0.65) 0%, transparent 46%),
-    radial-gradient(circle at 86% 16%, rgba(71, 44, 104, 0.72) 0%, transparent 48%),
-    radial-gradient(circle at 50% 58%, rgba(124, 86, 168, 0.45) 0%, transparent 52%),
-    radial-gradient(circle at 18% 88%, rgba(74, 48, 108, 0.68) 0%, transparent 46%),
-    radial-gradient(circle at 86% 84%, rgba(245, 204, 102, 0.2) 0%, transparent 40%),
-    linear-gradient(155deg, #74519b 0%, #67468b 48%, #4d326c 100%);
+  --wx-text: #ffffff;
+  --wx-text-secondary: #d2d2d2;
+  --wx-text-muted: #8c8c8c;
+  --wx-on-bg: #e5e5e5;
+  --wx-on-bg-strong: #ffffff;
+  --wx-border: rgba(255, 255, 255, 0.12);
+  --wx-border-strong: rgba(255, 255, 255, 0.24);
+  --wx-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 
-  --glass-bg: linear-gradient(155deg, rgba(45, 29, 68, 0.56), rgba(28, 18, 44, 0.46));
-  --glass-subtle: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(232, 218, 255, 0.22);
-  --glass-border-strong: rgba(240, 230, 255, 0.34);
-  --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 2px rgba(45, 37, 61, 0.32),
-    0 18px 42px rgba(24, 14, 38, 0.42);
+  --wx-green: #e50914;
+  --wx-green-hover: #f40612;
+  --wx-green-soft: rgba(229, 9, 20, 0.16);
+  --wx-bubble-green: #262626;
+  --wx-bubble-text: #ffffff;
+  --wx-error: #ff5c6c;
+  --wx-error-bg: rgba(229, 9, 20, 0.16);
+  --wx-gold: #f5c518;
 
-  --wx-bg: #67468b;
-  --wx-surface: rgba(42, 26, 64, 0.54);
-  --wx-surface-subtle: rgba(255, 255, 255, 0.08);
-  --wx-border: rgba(232, 218, 255, 0.18);
-  --wx-text: #faf7ff;
-  --wx-text-secondary: #e2d5f5;
-  --wx-text-muted: #c2addc;
-  --wx-seal-red: #e2cbff;
-  --wx-seal-soft: rgba(103, 70, 139, 0.44);
-  --wx-gold: #f5cc66;
-  --wx-radius: 24px;
-  --wx-radius-sm: 14px;
-  --font-sans:
-    'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --wx-radius: 10px;
+  --wx-radius-sm: 6px;
+  --font-display: 'Bebas Neue', 'Noto Sans SC', sans-serif;
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    Arial, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', Georgia, serif;
 }
 
-/* Dark Version — Midnight #2D253D */
-:root[data-theme='midnight'] {
-  --screen-bg-color: #2d253d;
-  --screen-bg-image:
-    radial-gradient(circle at 14% 12%, rgba(103, 70, 139, 0.42) 0%, transparent 44%),
-    radial-gradient(circle at 86% 18%, rgba(45, 37, 61, 0.85) 0%, transparent 48%),
-    radial-gradient(circle at 50% 56%, rgba(62, 46, 86, 0.32) 0%, transparent 52%),
-    radial-gradient(circle at 18% 88%, rgba(82, 56, 114, 0.34) 0%, transparent 46%),
-    radial-gradient(circle at 84% 84%, rgba(245, 204, 102, 0.1) 0%, transparent 38%),
-    linear-gradient(160deg, #2d253d 0%, #1e182a 55%, #271f36 100%);
+/* Optional Light Mode */
+:root[data-theme='light'] {
+  color-scheme: light;
 
-  --glass-bg: linear-gradient(155deg, rgba(29, 23, 42, 0.78), rgba(16, 12, 24, 0.68));
-  --glass-border: rgba(212, 196, 240, 0.14);
-  --glass-border-strong: rgba(222, 208, 248, 0.22);
-  --glass-shadow:
-    inset 0 1px 0 rgba(232, 220, 255, 0.2), inset 0 -1px 2px rgba(45, 37, 61, 0.45),
-    0 22px 52px rgba(0, 0, 0, 0.62);
+  --wx-bg: #f4f4f6;
+  --wx-surface: #ffffff;
+  --wx-surface-subtle: #f0f0f3;
+  --wx-surface-active: #e6e6eb;
+  --wx-input-bg: #f2f2f5;
+  --wx-nav-bg: rgba(255, 255, 255, 0.92);
+  --wx-tabbar-bg: rgba(255, 255, 255, 0.96);
 
-  --wx-bg: #2d253d;
-  --wx-surface: rgba(25, 19, 36, 0.72);
-  --wx-border: rgba(212, 196, 240, 0.13);
-  --wx-text: #f3effa;
-  --wx-text-secondary: #cdc1e0;
-  --wx-text-muted: #9788b0;
-  --brand-glow: #c8a4f6;
+  --wx-text: #141414;
+  --wx-text-secondary: #4a4a4a;
+  --wx-text-muted: #767676;
+  --wx-on-bg: #141414;
+  --wx-on-bg-strong: #000000;
+  --wx-border: rgba(0, 0, 0, 0.1);
+  --wx-border-strong: rgba(0, 0, 0, 0.2);
+  --wx-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  --wx-bubble-green: #f0f0f3;
+  --wx-bubble-text: #141414;
 }
 
 *,
@@ -86,31 +75,17 @@
   box-sizing: border-box;
 }
 
-/* Accessibility: stop decorative motion for users who ask for less of it */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 html,
 body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  background-color: var(--wx-bg);
   color: var(--wx-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--screen-bg-color);
-  background-image: var(--screen-bg-image);
-  background-attachment: fixed;
-  transition: background-color 0.35s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 button,
@@ -119,49 +94,36 @@ select {
   font-family: inherit;
 }
 
-/* iPhone Liquid Glass Card Primitive */
+/* Netflix Surface Card */
 .wx-card {
-  position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: blur(30px) saturate(185%);
-  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  background-color: var(--wx-surface);
+  border: 1px solid var(--wx-border);
   border-radius: var(--wx-radius);
-  border: 1px solid var(--glass-border-strong);
-  box-shadow: var(--glass-shadow);
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease;
+  box-shadow: var(--wx-shadow);
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.wx-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.02) 38%,
-    transparent 100%
-  );
+/* Netflix Row Heading */
+.wx-section-label {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--wx-on-bg-strong);
+  margin: 0 0 12px 2px;
 }
 
-/* Luminous Chinese seal stamp */
 .zh-seal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-serif);
-  color: var(--brand-glow);
-  border: 1px solid rgba(215, 189, 252, 0.52);
-  border-radius: 8px;
   padding: 2px 8px;
-  font-size: 0.75rem;
+  border-radius: 4px;
+  background-color: var(--nf-red);
+  color: #ffffff;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  background: rgba(103, 70, 139, 0.42);
-  backdrop-filter: blur(10px);
-  line-height: 1.3;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
 }

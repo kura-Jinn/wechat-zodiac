@@ -1,5 +1,6 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Horoscope } from './horoscope';
+import { Weather } from './weather';
 
 export interface SocialLinks {
   x: string;
@@ -10,6 +11,7 @@ export interface SocialLinks {
 @Service()
 export class Share {
   private readonly horoscope = inject(Horoscope);
+  private readonly weather = inject(Weather);
 
   private readonly _copied = signal(false);
   private readonly _fromSharedLink = signal(false);
@@ -18,22 +20,30 @@ export class Share {
   readonly copied = this._copied.asReadonly();
   readonly fromSharedLink = this._fromSharedLink.asReadonly();
 
-  // Automatically updates whenever the user picks a new birthday or draws a new quote!
+  // Live shareable URL preserving name, birthDate, location & active fortune quote
   readonly shareUrl = computed(() => {
-    const bday = this.horoscope.birthday();
+    const name = this.horoscope.name();
+    const birthDate = this.horoscope.birthday();
+    const location = this.weather.locationQuery();
     const q = this.horoscope.quoteIndex();
     const base =
       typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}`
         : 'https://example.com/';
-    const params = new URLSearchParams({ bday, q: String(q) });
+
+    const params = new URLSearchParams();
+    if (name) params.set('name', name);
+    params.set('birthDate', birthDate);
+    if (location) params.set('location', location);
+    params.set('q', String(q));
     return `${base}?${params.toString()}`;
   });
 
   readonly shareCaption = computed(() => {
     const p = this.horoscope.profile();
     const quote = this.horoscope.currentQuote();
-    return `WeChat Zodiac · ${p.titleEn} (${p.titleZh}) ${p.animal.emoji} | ${quote.luckEn} (${quote.luckZh}): "${quote.en}" — ${quote.zh}`;
+    const who = p.name ? `${p.name}'s` : 'My';
+    return `${who} Chinese Zodiac is ${p.animal.en} ${p.animal.zh} (${p.element.en} ${p.element.zh} · ${p.force.en} ${p.force.zh}) — "${quote.en}"`;
   });
 
   readonly socialLinks = computed<SocialLinks>(() => {
@@ -46,19 +56,36 @@ export class Share {
     };
   });
 
-  /** Reads ?bday=YYYY-MM-DD&q=N from the browser URL when someone opens a shared link */
-  syncFromUrl(): void {
-    if (typeof window === 'undefined') return;
+  /** Restores shared name, birthDate, location & quote when opened via a share link */
+  syncFromUrl(): { name: string; birthDate: string; location: string } | null {
+    if (typeof window === 'undefined') return null;
     const params = new URLSearchParams(window.location.search);
-    const bday = params.get('bday');
+    const birthDate = params.get('birthDate') ?? params.get('bday');
+    const name = params.get('name') ?? '';
+    const location = params.get('location') ?? '';
     const q = params.get('q');
 
-    if (bday && /^\d{4}-\d{2}-\d{2}$/.test(bday)) {
-      this.horoscope.setBirthday(bday);
+    if (birthDate && /^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
+      this.horoscope.calculate(name, birthDate);
+      if (q !== null && /^\d+$/.test(q)) {
+        this.horoscope.setQuoteIndex(Number(q));
+      }
+      if (location) {
+        this.weather.loadLocation(location);
+      }
       this._fromSharedLink.set(true);
+      return { name, birthDate, location };
     }
-    if (q !== null && /^\d+$/.test(q)) {
-      this.horoscope.setQuoteIndex(Number(q));
+    return null;
+  }
+
+  /** Keeps browser address bar synced after form calculation so the URL is always share-ready */
+  updateBrowserUrl(): void {
+    if (typeof window === 'undefined' || !window.history?.replaceState) return;
+    try {
+      window.history.replaceState(null, '', this.shareUrl());
+    } catch {
+      // Ignore in restricted test/sandbox environments
     }
   }
 
@@ -78,13 +105,13 @@ export class Share {
     if (typeof navigator !== 'undefined' && 'share' in navigator) {
       try {
         await navigator.share({
-          title: 'WeChat Zodiac · Chinese Horoscope',
+          title: 'Chinese Horoscope · 微信运势',
           text: this.shareCaption(),
           url: this.shareUrl(),
         });
         return;
       } catch {
-        // User dismissed native share dialog or unsupported — fall back to copy
+        // Fallback to copy
       }
     }
     await this.copyLink();

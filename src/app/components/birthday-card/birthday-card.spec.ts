@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BirthdayCard } from './birthday-card';
 
@@ -8,6 +10,7 @@ describe('BirthdayCard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [BirthdayCard],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BirthdayCard);

@@ -1,124 +1,133 @@
 @let p = horoscope.profile();
 
-<section class="wx-card bday-card" aria-labelledby="zodiac-heading">
-  <!-- Birthday Picker Row (WeChat Cell Style) -->
-  <div class="bday-input-row">
-    <div class="bday-label-wrap">
-      <label for="bday-input" class="bday-label">Your Birthday</label>
-      <span class="bday-sub">生辰日期</span>
-    </div>
-    <input
-      id="bday-input"
-      type="date"
-      class="bday-date-input"
-      [value]="horoscope.birthday()"
-      min="1930-01-01"
-      max="2035-12-31"
-      (input)="onBirthdayChange($event)"
+<!-- Full-Bleed Netflix Hero Billboard with User's Assigned Zodiac GIF -->
+<section class="nf-hero" aria-labelledby="zodiac-heading">
+  @if (p.animal.imageUrl) {
+    <img
+      [src]="p.animal.imageUrl"
+      [alt]="p.animal.en + ' animated hero backdrop'"
+      class="hero-backdrop"
     />
-  </div>
+  }
+  <div class="hero-vignette" aria-hidden="true"></div>
 
-  <!-- Quick Sample Presets -->
-  <div class="preset-bar">
-    <span class="preset-hint">Try:</span>
-    @for (item of quickPresets; track item.date) {
-      <button
-        type="button"
-        class="preset-chip"
-        [class.active]="horoscope.birthday() === item.date"
-        (click)="applyPreset(item.date)"
-      >
-        <span>{{ item.labelEn }}</span>
-        <small>{{ item.labelZh }}</small>
-      </button>
-    }
-  </div>
-
-  <!-- Chinese Zodiac Hero Showcase -->
-  <div class="zodiac-hero">
-    <div
-      class="zodiac-emblem"
-      [style.background]="p.element.softBg"
-      [style.borderColor]="p.element.color"
-    >
-      <span class="emblem-char" [style.color]="p.element.color">{{ p.animal.zh }}</span>
-      <span class="emblem-emoji" aria-hidden="true">{{ p.animal.emoji }}</span>
+  <div class="hero-content">
+    <div class="hero-kicker">
+      <span class="n-mark">N</span>
+      <span class="kicker-text">ZODIAC ORIGINAL · 本命生肖</span>
     </div>
 
-    <div class="zodiac-identity">
-      <div class="identity-top">
-        <span class="zh-seal"
-          ><span>Natal Animal<small class="badge-zh">本命生肖</small></span></span
-        >
-        <span class="lunar-tag">
-          Lunar {{ p.lunarYear }} · Branch “{{ p.animal.branchZh }}”
-          <small class="zh-sub">农历 {{ p.lunarYear }} · 地支「{{ p.animal.branchZh }}」</small>
-        </span>
-      </div>
-      <h2 id="zodiac-heading" class="zodiac-title-en">{{ p.titleEn }}</h2>
-      <p class="zodiac-title-zh">
-        {{ p.titleZh }} · <span>{{ p.animal.pinyin }}</span>
-      </p>
-    </div>
-  </div>
-
-  <!-- Zodiac Animal, Wu Xing Element & Yin/Yang Force Grid -->
-  <div class="force-grid">
-    <!-- Element Card (五行) -->
-    <div class="force-box" [style.background]="p.element.softBg">
-      <div class="force-header">
-        <span class="force-tag">Element<small class="zh-sub">五行</small></span>
-
-        <span class="force-char" [style.color]="p.element.color">{{ p.element.zh }}</span>
-      </div>
-      <strong class="force-name" [style.color]="p.element.color">
-        {{ p.element.en }} ({{ p.element.pinyin }})
-      </strong>
-      <p class="force-desc-en">{{ p.element.forceEn }}</p>
-      <p class="force-desc-zh">{{ p.element.forceZh }}</p>
+    <div class="hero-title-row">
+      <h2 id="zodiac-heading" class="hero-title">{{ p.animal.en }}</h2>
+      <span class="hero-char" [style.background]="p.animal.theme.accent">{{ p.animal.zh }}</span>
+      <span class="hero-zh-title">{{ p.titleZh }}</span>
     </div>
 
-    <!-- Yin/Yang Force Card (阴阳) -->
-    <div class="force-box force-yinyang">
-      <div class="force-header">
-        <span class="force-tag">Cosmic Force<small class="zh-sub">阴阳</small></span>
-        <span class="force-char">{{ p.force.symbol }} {{ p.force.zh }}</span>
-      </div>
-      <strong class="force-name"> {{ p.force.en }} ({{ p.force.pinyin }}) </strong>
-      <p class="force-desc-en">{{ p.force.summaryEn }}</p>
-      <p class="force-desc-zh">{{ p.force.summaryZh }}</p>
-    </div>
-  </div>
-
-  <!-- Personality Traits -->
-  <div class="traits-section">
-    <span class="section-mini-title">Zodiac Traits<small class="zh-sub">性格特质</small></span>
-    <div class="trait-chips">
-      @for (traitEn of p.animal.traitsEn; track traitEn; let i = $index) {
-        <span class="trait-chip">
-          {{ traitEn }}<small>{{ p.animal.traitsZh[i] }}</small>
-        </span>
+    <!-- Classic Netflix Metadata Row -->
+    <div class="hero-meta">
+      <span class="meta-match">98% Match</span>
+      <span class="meta-year">{{ p.lunarYear }}</span>
+      <span class="meta-hd">{{ p.age }} yrs · {{ p.ageZh }}岁</span>
+      <span class="meta-tag" [style.borderColor]="p.element.color" [style.color]="p.element.color">
+        {{ p.element.en }} {{ p.element.zh }}
+      </span>
+      <span class="meta-tag">{{ p.force.symbol }} {{ p.force.en }} {{ p.force.zh }}</span>
+      @if (p.name) {
+        <span class="meta-name">For {{ p.name }}</span>
       }
     </div>
-  </div>
 
-  <!-- WeChat Grouped Info Cells (Dragon Flight Target Table) -->
-  <div class="wx-cell-list" data-dragon-target="table">
-    <div class="wx-cell">
-      <span class="cell-key">Lucky Numbers<small class="zh-sub">幸运数字</small></span>
-      <span class="cell-val">{{ p.animal.luckyNumbers.join(' · ') }}</span>
+    <p class="hero-synopsis">
+      {{ p.animal.descriptionEn }}
+      <span class="synopsis-zh">{{ p.animal.descriptionZh }}</span>
+    </p>
+
+    <div class="hero-traits">
+      @for (traitEn of p.animal.traitsEn; track traitEn; let i = $index) {
+        <span class="trait-pill">{{ traitEn }} · {{ p.animal.traitsZh[i] }}</span>
+      }
     </div>
-    <div class="wx-cell">
-      <span class="cell-key">Lucky Color<small class="zh-sub">幸运色</small></span>
-      <span class="cell-val">
-        {{ p.animal.luckyColorEn }}<small class="zh-sub">{{ p.animal.luckyColorZh }}</small>
-      </span>
-    </div>
-    <div class="wx-cell">
-      <span class="cell-key">Best Allies<small class="zh-sub">三合贵人</small></span>
-      <span class="cell-val">
-        {{ p.animal.alliesEn }}<small class="zh-sub">{{ p.animal.alliesZh }}</small>
-      </span>
+
+    <!-- Iconic Netflix Play & Info Buttons -->
+    <div class="hero-actions">
+      <button type="button" class="nf-btn-play" (click)="onDrawFortune()">
+        ▶ Draw Daily Fortune · 抽一签
+      </button>
+      <button type="button" class="nf-btn-secondary" (click)="onCopyLink()">
+        @if (share.copied()) {
+          ✓ Link Copied
+        } @else {
+          ⓘ Copy Share Link
+        }
+      </button>
+      <button type="button" class="nf-btn-secondary" (click)="onSummonShenron($event)">
+        🐉 Summon Shenron
+      </button>
     </div>
   </div>
 </section>
+
+<!-- Netflix "Details & Specs" 2-Column Panel -->
+<div class="details-grid">
+  <div>
+    <p class="wx-section-label">Zodiac Profile · 生肖档案</p>
+    <section class="wx-card" data-dragon-target="table" aria-label="Zodiac profile">
+      <ul class="kv-list">
+        <li class="kv-item">
+          <span class="kv-label">Birth Year · 出生年份</span>
+          <span class="kv-value">{{ p.birthYear }}</span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Lunar Zodiac Year · 农历年</span>
+          <span class="kv-value">{{ p.lunarYear }} · 地支「{{ p.animal.branchZh }}」</span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Age · 年龄</span>
+          <span class="kv-value">{{ p.age }} years ({{ p.ageZh }}岁)</span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Element · 五行</span>
+          <span class="kv-value" [style.color]="p.element.color">
+            {{ p.element.en }} {{ p.element.zh }}
+            <small class="kv-sub">{{ p.element.forceEn }}</small>
+          </span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Zodiac Force · 阴阳之力</span>
+          <span class="kv-value">
+            {{ p.force.symbol }} {{ p.force.en }} {{ p.force.zh }}
+            <small class="kv-sub">{{ p.force.summaryEn }}</small>
+          </span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div>
+    <p class="wx-section-label">{{ p.animal.en }} Lucky Guide · {{ p.animal.zh }}专属开运</p>
+    <section class="wx-card" aria-label="Animal lucky guide">
+      <ul class="kv-list">
+        <li class="kv-item">
+          <span class="kv-label">Blessing · 专属祝福</span>
+          <span class="kv-value">{{ p.animal.blessingZh }} · {{ p.animal.blessingEn }}</span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Lucky Numbers &amp; Color</span>
+          <span class="kv-value">{{ p.animal.luckyNumbers.join(' · ') }} · {{ p.animal.luckyColorEn }}</span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Lucky Direction · 吉方</span>
+          <span class="kv-value">{{ p.animal.luckyDirectionEn }} ({{ p.animal.luckyDirectionZh }})</span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Lucky Flower · 幸运花</span>
+          <span class="kv-value">{{ p.animal.luckyFlowerEn }} ({{ p.animal.luckyFlowerZh }})</span>
+        </li>
+        <li class="kv-item">
+          <span class="kv-label">Power Hour &amp; Allies</span>
+          <span class="kv-value">{{ p.animal.powerHourZh }} · {{ p.animal.alliesEn }}</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>

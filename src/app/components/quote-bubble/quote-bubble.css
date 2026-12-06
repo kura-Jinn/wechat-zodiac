@@ -1,158 +1,43 @@
 .chat-panel {
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.chat-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--wx-border);
-}
-
-.chat-title {
-  margin: 0;
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--wx-text);
-}
-
-.title-zh {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--wx-text-muted);
-}
-
-.chat-sub {
-  font-size: 0.74rem;
-  color: var(--wx-text-muted);
-}
-
-.zh-sub {
-  display: block;
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--wx-text-muted);
-  line-height: 1.25;
-}
-
-.zh-seal {
-  text-align: center;
-}
-
-.zh-seal .zh-sub {
-  font-size: 0.54rem;
-}
-
-.bubble-zh {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--font-serif);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
-  opacity: 0.72;
 }
 
 .chat-canvas {
-  background: rgba(7, 4, 14, 0.36);
-  padding: 14px 14px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.chat-time-pill {
-  align-self: center;
-  font-size: 0.72rem;
-  color: var(--wx-text-secondary);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(12px);
-  padding: 3px 12px;
-  border-radius: 999px;
+  padding: 18px;
+  background-color: var(--wx-surface-subtle);
 }
 
 .msg-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-}
-
-.msg-self {
   justify-content: flex-end;
-}
-
-.msg-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-width: 86%;
-}
-
-.sender-name {
-  font-size: 0.72rem;
-  color: var(--wx-text-muted);
-  padding-left: 2px;
-}
-
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  font-size: 1.15rem;
-}
-
-.avatar-master {
-  background: linear-gradient(145deg, var(--brand-light), var(--brand));
-  color: #fff;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.4),
-    0 6px 16px rgba(103, 70, 139, 0.55);
-}
-
-.avatar-self {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid var(--glass-border-strong);
-}
-
-.bubble {
-  position: relative;
-  border-radius: 16px;
-  padding: 10px 14px;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  backdrop-filter: blur(18px);
+  gap: 12px;
 }
 
 .bubble-self {
-  background: var(--wx-bubble-self);
-  color: #fff;
-  max-width: 82%;
-  border: 1px solid rgba(218, 198, 248, 0.35);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.32),
-    0 8px 22px rgba(103, 70, 139, 0.45);
+  position: relative;
+  flex: 1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  background-color: var(--wx-bubble-green);
+  color: var(--wx-bubble-text);
+  border: 1px solid var(--wx-border);
+  border-left: 3px solid var(--nf-red);
 }
 
-.bubble-other {
-  background: rgba(255, 255, 255, 0.09);
-  color: var(--wx-text);
-  border: 1px solid var(--glass-border-strong);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 8px 22px rgba(0, 0, 0, 0.35);
+.avatar-zodiac {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background-color: var(--nf-red);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .quote-badges {
@@ -163,53 +48,43 @@
 }
 
 .badge-luck {
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(103, 70, 139, 0.42);
-  color: var(--brand-glow);
+  border-radius: 4px;
+  background-color: rgba(229, 9, 20, 0.2);
+  color: var(--nf-red);
 }
 
 .badge-focus {
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--glass-border);
-  color: var(--wx-text-secondary);
-}
-
-.quote-en {
-  margin: 0 0 6px;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--wx-text);
-  line-height: 1.5;
+  border-radius: 4px;
+  background-color: rgba(70, 211, 105, 0.16);
+  color: var(--nf-match);
 }
 
 .quote-zh {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   font-family: var(--font-serif);
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--brand-glow);
-  line-height: 1.55;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .quote-pinyin {
-  margin: 0;
-  font-size: 0.7rem;
+  margin: 0 0 6px;
+  font-size: 12px;
   color: var(--wx-text-muted);
   font-style: italic;
-  line-height: 1.4;
 }
 
-.badge-luck .zh-sub,
-.badge-focus .zh-sub {
-  font-size: 0.54rem;
-  line-height: 1.15;
+.quote-en {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--wx-text-secondary);
 }
 
 .chat-footer {
@@ -217,54 +92,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
-  background: rgba(9, 5, 16, 0.36);
+  padding: 12px 18px;
+  background-color: var(--wx-surface);
   border-top: 1px solid var(--wx-border);
 }
 
 .quote-counter {
-  font-size: 0.78rem;
+  font-size: 12px;
   color: var(--wx-text-muted);
-  line-height: 1.25;
-}
-
-.btn-zh {
-  font-family: var(--font-serif);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  opacity: 0.8;
 }
 
 .wx-btn-green {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  border: 1px solid rgba(218, 198, 248, 0.38);
-  background: linear-gradient(135deg, var(--brand-light), var(--brand), var(--brand-dark));
-  color: #fff;
-  font-weight: 600;
-  font-size: 0.86rem;
-  line-height: 1.15;
-  padding: 7px 18px;
-  border-radius: 999px;
+  border: none;
+  background-color: var(--nf-red);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 5px;
   cursor: pointer;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.38),
-    0 8px 20px rgba(103, 70, 139, 0.55);
-  transition:
-    transform 0.14s ease,
-    box-shadow 0.16s ease;
+  transition: background-color 0.15s ease;
 }
 
 .wx-btn-green:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.48),
-    0 10px 26px rgba(103, 70, 139, 0.7);
-}
-
-.wx-btn-green:active {
-  transform: scale(0.97);
+  background-color: var(--nf-red-hover);
 }

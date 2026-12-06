@@ -5,16 +5,16 @@ describe('Theme', () => {
   let service: Theme;
 
   beforeEach(() => {
-    window.localStorage?.removeItem('wx-zodiac-theme');
+    window.localStorage?.removeItem('wx-netflix-theme');
     TestBed.configureTestingModule({});
     service = TestBed.inject(Theme);
   });
 
-  it('should default to violet (#67468B) and switch to midnight (#2D253D)', () => {
-    expect(service.mode()).toBe('violet');
-    service.setTheme('midnight');
-    expect(service.mode()).toBe('midnight');
+  it('should default to Netflix dark mode and toggle to light mode', () => {
+    expect(service.mode()).toBe('dark');
+    service.setTheme('light');
+    expect(service.mode()).toBe('light');
     service.toggle();
-    expect(service.mode()).toBe('violet');
+    expect(service.mode()).toBe('dark');
   });
 });

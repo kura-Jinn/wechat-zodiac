@@ -1,58 +1,56 @@
-<!-- Full-screen Chinese Dragon Flight Animation Layer -->
+<!-- Shenron Flight Layer -->
 <app-dragon-overlay />
 
-<!-- Rent / buy / subscription bottom sheet -->
-<app-movie-offers />
-
-<div class="wx-shell">
+<div class="nf-shell">
   <app-header-bar />
 
   <!-- Banner shown when opening someone's shared social link -->
   @if (share.fromSharedLink()) {
     <div class="shared-banner">
-      <span
-        >🧧 Viewing a friend’s shared zodiac card<small class="banner-zh"
-          >来自好友分享的生肖运势</small
-        ></span
-      >
+      <span>🧧 Viewing a friend's shared ZodiacChat card · 来自好友分享</span>
       <button type="button" class="banner-close" (click)="share.dismissSharedBanner()">✕</button>
     </div>
   }
 
-  <main class="wx-main" [attr.data-tab]="activeTab()">
-    <div class="col-primary">
-      <app-birthday-card class="panel-zodiac" />
-      <app-zodiac-years class="panel-years" />
-    </div>
+  <!-- Netflix Cinematic Vertical Flow -->
+  <main class="nf-main" [attr.data-tab]="activeTab()">
+    <!-- 1. Hero Billboard + Zodiac Profile & Lucky Guide -->
+    <section class="row-hero">
+      <app-birthday-card />
+    </section>
 
-    <div class="col-secondary">
+    <!-- 2. Netflix Horizontal 12-GIF Zodiac Poster Carousel -->
+    <section class="row-carousel">
+      <app-zodiac-years />
+    </section>
+
+    <!-- 3. Who's Watching (Your Details) + Live Weather -->
+    <section class="row-profile">
+      <app-user-form />
+    </section>
+
+    <!-- 4. Daily Fortune + Share to Socials 2-Column Row -->
+    <section class="row-extras">
       <app-quote-bubble class="panel-quote" />
       <app-share-sheet class="panel-share" />
-    </div>
-
-    <div class="col-movies">
-      <app-movie-list class="panel-movies" />
-    </div>
+    </section>
   </main>
 
-  <footer class="wx-footer">
-    <span>WeChat Zodiac · Chinese Horoscope</span>
-    <span>Zodiac · Five Elements · Yin-Yang · Angular Signals + Services</span>
-    <span class="footer-zh">生肖 · 五行 · 阴阳</span>
+  <footer class="nf-footer">
+    <span>ZodiacChat · Chinese Horoscope</span>
+    <span>Angular Signals + Services · 十二生肖</span>
   </footer>
 
-  <!-- Floating iPhone Liquid Glass Navigation Dock -->
-  <nav class="wx-tabbar" aria-label="Liquid Glass navigation dock">
+  <!-- Mobile Netflix Bottom Tab Bar -->
+  <nav class="nf-tabbar" aria-label="Mobile navigation">
     <button
       type="button"
       class="tab-btn"
       [class.active]="activeTab() === 'all'"
       (click)="setTab('all')"
-      title="All sections"
     >
-      <span class="tab-icon" aria-hidden="true">🧭</span>
-      <span class="tab-label">Discover</span>
-      <span class="tab-sub">发现</span>
+      <span class="tab-icon" aria-hidden="true">🏠</span>
+      <span class="tab-label">Home</span>
     </button>
 
     <button
@@ -60,23 +58,9 @@
       class="tab-btn"
       [class.active]="activeTab() === 'zodiac'"
       (click)="setTab('zodiac')"
-      title="Birthday Zodiac, Element & Force"
     >
       <span class="tab-icon" aria-hidden="true">🐉</span>
-      <span class="tab-label">Zodiac</span>
-      <span class="tab-sub">生肖</span>
-    </button>
-
-    <button
-      type="button"
-      class="tab-btn"
-      [class.active]="activeTab() === 'movies'"
-      (click)="setTab('movies')"
-      title="Zodiac Cinema"
-    >
-      <span class="tab-icon" aria-hidden="true">🎬</span>
-      <span class="tab-label">Movies</span>
-      <span class="tab-sub">电影</span>
+      <span class="tab-label">Zodiacs</span>
     </button>
 
     <button
@@ -84,11 +68,9 @@
       class="tab-btn"
       [class.active]="activeTab() === 'quote'"
       (click)="setTab('quote')"
-      title="Daily Horoscope Quote"
     >
       <span class="tab-icon" aria-hidden="true">💬</span>
-      <span class="tab-label">Quote</span>
-      <span class="tab-sub">签文</span>
+      <span class="tab-label">Fortune</span>
     </button>
 
     <button
@@ -96,11 +78,9 @@
       class="tab-btn"
       [class.active]="activeTab() === 'share'"
       (click)="setTab('share')"
-      title="Share to Socials"
     >
       <span class="tab-icon" aria-hidden="true">🔗</span>
       <span class="tab-label">Share</span>
-      <span class="tab-sub">分享</span>
     </button>
   </nav>
 </div>

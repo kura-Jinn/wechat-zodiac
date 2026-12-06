@@ -1,11 +1,7 @@
 import { Component, inject } from '@angular/core';
+import { DragonFx } from '../../services/dragon-fx';
 import { Horoscope } from '../../services/horoscope';
-
-interface SampleBirthday {
-  labelZh: string;
-  labelEn: string;
-  date: string;
-}
+import { Share } from '../../services/share';
 
 @Component({
   imports: [],
@@ -15,22 +11,19 @@ interface SampleBirthday {
 })
 export class BirthdayCard {
   protected readonly horoscope = inject(Horoscope);
+  protected readonly share = inject(Share);
+  private readonly dragonFx = inject(DragonFx);
 
-  protected readonly quickPresets: SampleBirthday[] = [
-    { labelZh: '1988 土龙', labelEn: 'Earth Dragon', date: '1988-08-18' },
-    { labelZh: '1998 土虎', labelEn: 'Earth Tiger', date: '1998-05-14' },
-    { labelZh: '2000 金龙', labelEn: 'Metal Dragon', date: '2000-09-21' },
-    { labelZh: '2004 木猴', labelEn: 'Wood Monkey', date: '2004-03-10' },
-  ];
-
-  protected onBirthdayChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    if (input.value) {
-      this.horoscope.setBirthday(input.value);
-    }
+  protected onDrawFortune(): void {
+    this.horoscope.drawRandomQuote();
   }
 
-  protected applyPreset(date: string): void {
-    this.horoscope.setBirthday(date);
+  protected onCopyLink(): void {
+    void this.share.copyLink();
+  }
+
+  protected onSummonShenron(event: MouseEvent): void {
+    const p = this.horoscope.profile();
+    this.dragonFx.launchFromEvent(event, p.titleEn, p.titleZh);
   }
 }

@@ -1,119 +1,40 @@
-<header class="wx-header">
-  <!-- Authentic WeChat Mini-Program Top Navigation Bar -->
-  <div class="wx-nav">
-    <div class="wx-brand">
-      <span class="wx-logo" aria-hidden="true">运</span>
-      <div class="wx-title-group">
-        <h1 class="wx-title">WeChat Zodiac</h1>
-        <span class="wx-subtitle"
-          >Chinese Horoscope<small class="zh-sub">生肖 · 五行 · 阴阳</small></span
-        >
-      </div>
+@let p = horoscope.profile();
+
+<header class="nf-header">
+  <div class="nf-nav">
+    <!-- Left: Iconic Netflix Red Wordmark -->
+    <div class="nf-brand">
+      <h1 class="nf-logo">
+        <span class="logo-red">ZodiacChat</span>
+        <span class="logo-sub">WeChat Zodiac</span>
+      </h1>
+      <span class="nf-status-tag">
+        {{ p.animal.emoji }} {{ p.animal.en }} · {{ p.titleZh }}
+      </span>
     </div>
 
-    <div class="nav-right">
-      <!-- Liquid Glass Screen Color Switcher (#67468B vs #2D253D) -->
-      <div class="theme-switch" role="group" aria-label="Screen color theme">
-        <button
-          type="button"
-          class="theme-opt"
-          [class.active]="theme.mode() === 'violet'"
-          (click)="onSelectTheme('violet')"
-          title="Violet theme"
-        >
-          <span class="swatch swatch-violet" aria-hidden="true"></span>
-          <span class="theme-name">Violet<small class="zh-sub">紫韵</small></span>
-        </button>
-        <button
-          type="button"
-          class="theme-opt"
-          [class.active]="theme.mode() === 'midnight'"
-          (click)="onSelectTheme('midnight')"
-          title="Midnight theme"
-        >
-          <span class="swatch swatch-midnight" aria-hidden="true"></span>
-          <span class="theme-name">Midnight<small class="zh-sub">玄夜</small></span>
-        </button>
-      </div>
+    <!-- Right: Live Clock + Theme Switch + Netflix Profile Square -->
+    <div class="nf-right">
+      <span class="nf-clock" title="Current local date, time & traditional Chinese hour">
+        {{ clock.englishDate() }} · {{ clock.time() }} · {{ clock.shichen().zh }}
+      </span>
 
-      <!-- Iconic WeChat Mini-Program Pill Capsule -->
-      <div class="wx-capsule" aria-label="WeChat Mini-Program controls">
-        <span class="capsule-dots" aria-hidden="true">•••</span>
-        <span class="capsule-divider" aria-hidden="true"></span>
-        <button
-          type="button"
-          class="capsule-btn"
-          (click)="onUseLocation()"
-          title="Use my location for weather"
-        >
-          ⊙
-        </button>
-      </div>
-    </div>
-  </div>
+      <button
+        type="button"
+        class="nf-theme-btn"
+        (click)="onSelectTheme(theme.mode() === 'dark' ? 'light' : 'dark')"
+        [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+        title="Toggle Dark / Light Mode"
+      >
+        {{ theme.mode() === 'dark' ? '☀️ Light' : '🌙 Dark' }}
+      </button>
 
-  <!-- Live Clock + Weather Status Strip -->
-  <div class="wx-status-strip">
-    <!-- Clock Service View -->
-    <div class="status-clock">
-      <div class="clock-top">
-        <span class="clock-time">{{ clock.time() }}</span>
-        <span class="shichen-pill">
-          {{ clock.shichen().en }}<small class="zh-sub">{{ clock.shichen().zh }}</small>
-        </span>
-      </div>
-      <div class="clock-date">
-        <span>{{ clock.englishDate() }}</span>
-        <span class="clock-date-zh">{{ clock.chineseDate() }}</span>
-      </div>
-    </div>
-
-    <!-- Weather Service View -->
-    <div class="status-weather">
-      <div class="weather-main">
-        <span class="weather-icon" aria-hidden="true">{{ weather.icon() }}</span>
-        <div class="weather-info">
-          <div class="weather-temp-row">
-            @if (weather.loading()) {
-              <span class="weather-cond">Loading…<small class="zh-sub">加载中</small></span>
-            } @else {
-              @if (weather.temperature() !== null) {
-                <strong class="weather-temp">{{ weather.temperature() }}°C</strong>
-              }
-              <span class="weather-cond">
-                {{ weather.conditionEn() }}<small class="zh-sub">{{ weather.conditionZh() }}</small>
-              </span>
-            }
-          </div>
-          @if (weather.error()) {
-            <span class="weather-err">{{ weather.error() }}</span>
-          }
-        </div>
-      </div>
-
-      <div class="weather-controls">
-        <select
-          class="city-select"
-          [value]="weather.city().id === 'local' ? '' : weather.city().id"
-          (change)="onCityChange($event)"
-          aria-label="Select weather city"
-        >
-          @if (weather.city().id === 'local') {
-            <option value="">📍 {{ weather.city().en }} · {{ weather.city().zh }}</option>
-          }
-          @for (c of weather.cities; track c.id) {
-            <option [value]="c.id">{{ c.en }} · {{ c.zh }}</option>
-          }
-        </select>
-        <button
-          type="button"
-          class="loc-btn"
-          (click)="onUseLocation()"
-          title="Detect my location"
-          aria-label="Detect my location"
-        >
-          📍
-        </button>
+      <div
+        class="nf-profile-avatar"
+        [style.background]="p.animal.theme.accent"
+        [title]="(p.name || 'Guest') + ' — ' + p.titleEn"
+      >
+        {{ p.animal.zh }}
       </div>
     </div>
   </div>

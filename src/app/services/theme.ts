@@ -1,13 +1,13 @@
 import { effect, Service, signal } from '@angular/core';
 
-export type ThemeMode = 'violet' | 'midnight';
+export type ThemeMode = 'dark' | 'light';
 
-const STORAGE_KEY = 'wx-zodiac-theme';
+const STORAGE_KEY = 'wx-netflix-theme';
 
 function readInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'violet';
+  if (typeof window === 'undefined') return 'dark';
   const saved = window.localStorage?.getItem(STORAGE_KEY);
-  return saved === 'midnight' || saved === 'violet' ? saved : 'violet';
+  return saved === 'dark' || saved === 'light' ? saved : 'dark';
 }
 
 @Service()
@@ -22,14 +22,14 @@ export class Theme {
         document.documentElement.dataset['theme'] = current;
         const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
         if (meta) {
-          meta.content = current === 'violet' ? '#67468B' : '#2D253D';
+          meta.content = current === 'dark' ? '#141414' : '#F4F4F6';
         }
       }
       if (typeof window !== 'undefined' && window.localStorage) {
         try {
           window.localStorage.setItem(STORAGE_KEY, current);
         } catch {
-          // Ignore storage quota / private mode restrictions
+          // Ignore private-mode storage restrictions
         }
       }
     });
@@ -40,6 +40,6 @@ export class Theme {
   }
 
   toggle(): void {
-    this._mode.update((m) => (m === 'violet' ? 'midnight' : 'violet'));
+    this._mode.update((m) => (m === 'dark' ? 'light' : 'dark'));
   }
 }

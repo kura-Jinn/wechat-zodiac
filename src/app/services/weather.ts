@@ -1,17 +1,23 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
 
-export interface WeatherCity {
-  id: string;
-  zh: string;
-  en: string;
-  lat: number;
-  lon: number;
+interface GeocodeResponse {
+  results?: {
+    name: string;
+    country?: string;
+    admin1?: string;
+    latitude: number;
+    longitude: number;
+    timezone?: string;
+  }[];
 }
 
 interface OpenMeteoResponse {
+  timezone?: string;
   current?: {
     temperature_2m: number;
+    relative_humidity_2m: number;
+    wind_speed_10m: number;
     weather_code: number;
     is_day: number;
   };
@@ -23,13 +29,17 @@ interface WeatherCondition {
   icon: string;
 }
 
-export const PRESET_CITIES: WeatherCity[] = [
-  { id: 'beijing', zh: '北京', en: 'Beijing', lat: 39.9042, lon: 116.4074 },
-  { id: 'shanghai', zh: '上海', en: 'Shanghai', lat: 31.2304, lon: 121.4737 },
-  { id: 'hongkong', zh: '香港', en: 'Hong Kong', lat: 22.3193, lon: 114.1694 },
-  { id: 'brussels', zh: '布鲁塞尔', en: 'Brussels', lat: 50.8503, lon: 4.3517 },
-  { id: 'taipei', zh: '台北', en: 'Taipei', lat: 25.033, lon: 121.5654 },
-];
+export interface WeatherData {
+  city: string;
+  region: string;
+  timezone: string;
+  temperature: number;
+  humidity: number;
+  windSpeed: number;
+  conditionZh: string;
+  conditionEn: string;
+  icon: string;
+}
 
 function mapWmoCode(code: number, isDay: number): WeatherCondition {
   if (code === 0) return { zh: '晴', en: 'Clear Sky', icon: isDay ? '☀️' : '🌙' };
@@ -49,59 +59,42 @@ function mapWmoCode(code: number, isDay: number): WeatherCondition {
 export class Weather {
   private readonly http = inject(HttpClient);
 
-  readonly cities = PRESET_CITIES;
-
-  // Writable private signals for live weather state
-  private readonly _city = signal<WeatherCity>(PRESET_CITIES[0]);
-  private readonly _temperature = signal<number | null>(null);
-  private readonly _conditionZh = signal<string>('获取中');
-  private readonly _conditionEn = signal<string>('Loading');
-  private readonly _icon = signal<string>('🌤️');
+  private readonly _locationQuery = signal<string>('Brussels');
+  private readonly _weather = signal<WeatherData | null>(null);
   private readonly _loading = signal<boolean>(false);
   private readonly _error = signal<string | null>(null);
 
-  // Readonly public signals consumed by HeaderBar component
-  readonly city = this._city.asReadonly();
-  readonly temperature = this._temperature.asReadonly();
-  readonly conditionZh = this._conditionZh.asReadonly();
-  readonly conditionEn = this._conditionEn.asReadonly();
-  readonly icon = this._icon.asReadonly();
+  readonly locationQuery = this._locationQuery.asReadonly();
+  readonly weather = this._weather.asReadonly();
   readonly loading = this._loading.asReadonly();
   readonly error = this._error.asReadonly();
 
-  selectCityById(cityId: string): void {
-    const found = this.cities.find((c) => c.id === cityId);
-    if (found) {
-      this.loadCity(found);
-    }
-  }
+  /** Looks up ANY typed city via Open-Meteo Geocoding + live forecast (no API key needed) */
+  loadLocation(query: string): void {
+    const clean = query.trim();
+    if (!clean) return;
 
-  loadCity(city: WeatherCity): void {
-    this._city.set(city);
+    this._locationQuery.set(clean);
     this._loading.set(true);
     this._error.set(null);
 
-    const url =
-      `https://api.open-meteo.com/v1/forecast` +
-      `?latitude=${city.lat}&longitude=${city.lon}` +
-      `&current=temperature_2m,weather_code,is_day&timezone=auto`;
+    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(clean)}&count=1&language=en&format=json`;
 
-    this.http.get<OpenMeteoResponse>(url).subscribe({
-      next: (res) => {
-        if (res.current) {
-          const cond = mapWmoCode(res.current.weather_code, res.current.is_day);
-          this._temperature.set(Math.round(res.current.temperature_2m));
-          this._conditionZh.set(cond.zh);
-          this._conditionEn.set(cond.en);
-          this._icon.set(cond.icon);
+    this.http.get<GeocodeResponse>(geoUrl).subscribe({
+      next: (geo) => {
+        const hit = geo.results?.[0];
+        if (!hit) {
+          this._weather.set(null);
+          this._error.set(`Could not find weather for "${clean}".`);
+          this._loading.set(false);
+          return;
         }
-        this._loading.set(false);
+        const region = [hit.admin1, hit.country].filter(Boolean).join(', ');
+        this.fetchForecast(hit.name, region, hit.latitude, hit.longitude, hit.timezone ?? '');
       },
       error: () => {
-        this._error.set('离线天气 · Offline');
-        this._conditionZh.set('微风晴');
-        this._conditionEn.set('Mild & Clear');
-        this._icon.set('🌤️');
+        this._weather.set(null);
+        this._error.set('Could not load weather for that location.');
         this._loading.set(false);
       },
     });
@@ -109,26 +102,59 @@ export class Weather {
 
   useMyLocation(): void {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      this.loadCity(PRESET_CITIES[0]);
+      this.loadLocation('Brussels');
       return;
     }
 
     this._loading.set(true);
+    this._error.set(null);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        this.loadCity({
-          id: 'local',
-          zh: '当前位置',
-          en: 'Local',
-          lat: pos.coords.latitude,
-          lon: pos.coords.longitude,
-        });
+        this._locationQuery.set('My Location');
+        this.fetchForecast('Current Location', 'GPS', pos.coords.latitude, pos.coords.longitude, '');
       },
       () => {
-        // Fallback smoothly to Beijing if geolocation permission is denied
-        this.loadCity(PRESET_CITIES[0]);
+        this.loadLocation('Brussels');
       },
       { timeout: 6000 },
     );
+  }
+
+  private fetchForecast(
+    city: string,
+    region: string,
+    lat: number,
+    lon: number,
+    fallbackTz: string,
+  ): void {
+    const url =
+      `https://api.open-meteo.com/v1/forecast` +
+      `?latitude=${lat}&longitude=${lon}` +
+      `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,is_day&timezone=auto`;
+
+    this.http.get<OpenMeteoResponse>(url).subscribe({
+      next: (res) => {
+        if (res.current) {
+          const cond = mapWmoCode(res.current.weather_code, res.current.is_day);
+          this._weather.set({
+            city,
+            region,
+            timezone: res.timezone || fallbackTz,
+            temperature: Math.round(res.current.temperature_2m),
+            humidity: Math.round(res.current.relative_humidity_2m),
+            windSpeed: Math.round(res.current.wind_speed_10m),
+            conditionZh: cond.zh,
+            conditionEn: cond.en,
+            icon: cond.icon,
+          });
+        }
+        this._loading.set(false);
+      },
+      error: () => {
+        this._weather.set(null);
+        this._error.set('Could not load weather for that location.');
+        this._loading.set(false);
+      },
+    });
   }
 }

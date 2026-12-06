@@ -1,12 +1,11 @@
 @let profile = horoscope.profile();
 
-<section class="wx-card years-card" aria-labelledby="years-heading">
-  <div class="years-header">
+<section class="nf-row-section" aria-labelledby="years-heading">
+  <div class="row-header">
     <div>
-      <h2 id="years-heading" class="years-title">
-        Animal by Year<small class="title-zh">生肖年表</small>
+      <h2 id="years-heading" class="wx-section-label">
+        Trending Now: 12 Chinese Zodiacs · 十二生肖
       </h2>
-      <span class="years-sub">One animal per lunar year · tap a year to load its reading</span>
     </div>
     <a
       class="years-source"
@@ -15,11 +14,12 @@
       rel="noopener noreferrer"
       title="Open the source chart on timeanddate.com"
     >
-      Source ↗
+      Year Reference ↗
     </a>
   </div>
 
-  <div class="years-grid">
+  <!-- Netflix Horizontal Scrollable GIF Poster Carousel -->
+  <div class="nf-carousel" role="list">
     @for (item of horoscope.zodiacYears(); track item.year) {
       <button
         type="button"
@@ -30,32 +30,40 @@
         [attr.aria-label]="item.year + ': ' + item.titleEn"
         (click)="onSelectYear(item.year)"
       >
-        <span class="year-top">
-          <span class="year-number">{{ item.year }}</span>
-          @if (item.isCurrent) {
-            <span class="year-now">Now<small>今</small></span>
+        <div class="card-media">
+          @if (item.animal.imageUrl) {
+            <img
+              [src]="item.animal.imageUrl"
+              [alt]="item.animal.en + ' GIF'"
+              class="card-gif"
+              loading="lazy"
+            />
           }
-        </span>
+          <span class="card-fade" aria-hidden="true"></span>
+          <span class="card-n">N</span>
+          @if (profile.lunarYear === item.year) {
+            <span class="card-badge badge-playing">ACTIVE</span>
+          } @else if (item.isCurrent) {
+            <span class="card-badge badge-now">NOW · 今</span>
+          }
+          <span class="year-char" [style.background]="item.animal.theme.accent">
+            {{ item.animal.zh }}
+          </span>
+        </div>
 
-        <span class="year-char" [style.color]="item.element.color" aria-hidden="true">
-          {{ item.animal.zh }}
-        </span>
-        <span class="year-animal">{{ item.animal.en }}</span>
-        <span class="year-animal-zh">{{ item.animal.zh }}</span>
-        <span class="year-element" [style.color]="item.element.color">
-          {{ item.element.en }}<small>{{ item.element.zh }}</small>
-        </span>
-        <span class="year-force">
-          {{ item.force.en }}<small>{{ item.force.zh }}</small>
-        </span>
+        <div class="card-info">
+          <div class="info-top">
+            <strong class="year-animal">{{ item.animal.en }}</strong>
+            <span class="year-number">{{ item.year }}</span>
+          </div>
+          <div class="info-meta">
+            <span class="year-element" [style.color]="item.element.color">
+              {{ item.element.en }} {{ item.element.zh }}
+            </span>
+            <span class="year-force">{{ item.force.en }} {{ item.force.zh }}</span>
+          </div>
+        </div>
       </button>
     }
   </div>
-
-  <p class="years-note">
-    Lunar New Year boundary applies · year data from
-    <a [href]="timeAndDateUrl" target="_blank" rel="noopener noreferrer">timeanddate.com</a>
-    and
-    <a [href]="zodiacRuneUrl" target="_blank" rel="noopener noreferrer">zodiacrune.com</a>.
-  </p>
 </section>

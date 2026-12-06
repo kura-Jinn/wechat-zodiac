@@ -1,67 +1,29 @@
 @let profile = horoscope.profile();
 @let quote = horoscope.currentQuote();
 
+<p class="wx-section-label">Daily Fortune · 今日运势</p>
 <section class="wx-card chat-panel" aria-labelledby="quote-heading">
-  <div class="chat-header">
-    <div>
-      <h2 id="quote-heading" class="chat-title">
-        Daily Horoscope<small class="title-zh">每日运势签</small>
-      </h2>
-      <span class="chat-sub">
-        WeChat Fortune Chat · for the {{ profile.animal.en }} year
-        <small class="zh-sub">为 {{ profile.animal.zh }} 年定制</small>
-      </span>
-    </div>
-    <span class="zh-seal"
-      >{{ quote.luckEn }}<small class="zh-sub">{{ quote.luckZh }}</small></span
-    >
-  </div>
-
-  <!-- WeChat Chat Canvas -->
   <div class="chat-canvas">
-    <div class="chat-time-pill">Today’s Fortune<small class="zh-sub">今日签文</small></div>
-
-    <!-- User Sent Message (Classic WeChat #95EC69 Green Bubble) -->
     <div class="msg-row msg-self">
       <div class="bubble bubble-self">
-        <span
-          >I’m a <strong>{{ profile.titleEn }}</strong> — draw a quote for me!</span
-        >
-        <small class="bubble-zh">我是{{ profile.titleZh }}，请为我抽一签！</small>
-      </div>
-      <div class="avatar avatar-self" aria-hidden="true">{{ profile.animal.emoji }}</div>
-    </div>
-
-    <!-- Fortune Master Received Message (Classic WeChat White Bubble) -->
-    <div class="msg-row msg-other">
-      <div class="avatar avatar-master" aria-hidden="true">签</div>
-      <div class="msg-body">
-        <span class="sender-name">Fortune Master<small class="zh-sub">运势大师</small></span>
-        <div class="bubble bubble-other">
-          <div class="quote-badges">
-            <span class="badge-luck"
-              >{{ quote.luckEn }}<small class="zh-sub">{{ quote.luckZh }}</small></span
-            >
-            <span class="badge-focus"
-              >{{ quote.focusEn }}<small class="zh-sub">{{ quote.focusZh }}</small></span
-            >
-          </div>
-          <p class="quote-en">{{ quote.en }}</p>
-          <p class="quote-zh">「{{ quote.zh }}」</p>
-          <p class="quote-pinyin">{{ quote.pinyin }}</p>
+        <div class="quote-badges">
+          <span class="badge-luck">{{ quote.luckZh }} · {{ quote.luckEn }}</span>
+          <span class="badge-focus">{{ quote.focusZh }} · {{ quote.focusEn }}</span>
         </div>
+        <p id="quote-heading" class="quote-zh">「{{ quote.zh }}」</p>
+        <p class="quote-pinyin">{{ quote.pinyin }}</p>
+        <p class="quote-en">“{{ quote.en }}”</p>
       </div>
+      <div class="avatar avatar-zodiac" aria-hidden="true">{{ profile.animal.zh }}</div>
     </div>
   </div>
 
-  <!-- WeChat Input / Action Footer -->
   <div class="chat-footer">
     <span class="quote-counter">
-      Quote {{ horoscope.quoteIndex() + 1 }} of {{ profile.animal.quotes.length }}
-      <small class="zh-sub">第 {{ horoscope.quoteIndex() + 1 }} 签</small>
+      第 {{ horoscope.quoteIndex() + 1 }} / {{ profile.animal.quotes.length }} 签 · {{ profile.titleZh }}
     </span>
     <button type="button" class="wx-btn-green" (click)="onDrawQuote()">
-      🎲 Draw New Quote<small class="btn-zh">再抽一签</small>
+      🎲 再抽一签 · New Fortune
     </button>
   </div>
 </section>

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Horoscope } from './horoscope';
+import { Horoscope, toChineseNumber } from './horoscope';
 
 describe('Horoscope', () => {
   let service: Horoscope;
@@ -52,5 +52,11 @@ describe('Horoscope', () => {
     expect(reloaded.birthday()).toBe('1988-08-18');
     expect(reloaded.quoteIndex()).toBe(2);
     expect(reloaded.profile().animal.zh).toBe('龙');
+  });
+
+  it('should convert age numbers to Chinese characters', () => {
+    expect(toChineseNumber(28)).toBe('二十八');
+    expect(toChineseNumber(19)).toBe('十九');
+    expect(toChineseNumber(30)).toBe('三十');
   });
 });
